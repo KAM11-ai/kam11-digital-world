@@ -1,5 +1,5 @@
-var CACHE_NAME = "kam11-digital-world-cache-v1";
-var ASSETS = ["./", "./index.html", "./manifest.json"];
+var CACHE_NAME = "kam11-digital-world-cache-v2";
+var ASSETS = ["./", "./index.html", "./azan.mp3", "./manifest.json"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
