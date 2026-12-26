@@ -1166,9 +1166,10 @@
           </div>
           <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; margin-bottom:8px;">
             <a id="linkCreatorWa" href="https://wa.me" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">📞 017-9191901</a>
-            <a id="linkCreatorTt" href="https://tiktok.com" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">🎵 @kam11_ai</a>
-            <a id="linkCreatorYt" href="https://youtube.com" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">▶️ YouTube</a>
+                        <a id="linkCreatorTt" href="https://www.tiktok.com/@kam11_ai" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">🎵 @kam11_ai</a>
+            <a id="linkCreatorYt" href="https://youtube.com/@kam11-studio" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">▶️ @kam11-studio</a>
           </div>
+
           <button type="button" class="gold-action-btn" onclick="closeCreatorPlaque()">◀ TUTUP &amp; KEMBALI KE APLIKASI</button>
         </div>
       </div>
@@ -2070,8 +2071,8 @@ function kongsiAplikasiKAM11() {
       const tt = document.getElementById('linkCreatorTt');
       const yt = document.getElementById('linkCreatorYt');
       if (wa) wa.href = ['https://', 'wa.me/60179191901'].join('');
-      if (tt) tt.href = ['https://', 'https://tiktok.com'].join('');
-      if (yt) yt.href = ['https://', 'https://youtube.com'].join('');
+      if (tt) tt.href = 'https://www.tiktok.com/@kam11_ai';
+      if (yt) yt.href = 'https://youtube.com/@kam11-studio';
 
       updateAzanBtnUI();
       updateDatesAndClock();
