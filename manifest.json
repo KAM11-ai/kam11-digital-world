@@ -1,22 +1,32 @@
 {
+  "id": "/kam11-digital-world/",
   "name": "KAM11 DIGITAL WORLD",
   "short_name": "KAM11",
   "description": "Tazkiyatun Nafs, Solat Sunat, Al-Quran & Diari AI",
-  "start_url": "./index.html",
+  "start_url": "/kam11-digital-world/index.html",
+  "scope": "/kam11-digital-world/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#050507",
   "theme_color": "#050507",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23050507'/%3E%3Ccircle cx='60' cy='60' r='44' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='60' y='68' text-anchor='middle' fill='%23f6e29c' font-family='serif' font-weight='bold' font-size='22'%3EKAM11%3C/text%3E%3C/svg%3E",
+      "src": "./icon-512.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23050507'/%3E%3Ccircle cx='60' cy='60' r='44' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='60' y='68' text-anchor='middle' fill='%23f6e29c' font-family='serif' font-weight='bold' font-size='22'%3EKAM11%3C/text%3E%3C/svg%3E",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
