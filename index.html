@@ -1585,32 +1585,93 @@ function stopAzanAudio() {
         }));
         currentAyatIdx = 0;
         if (status) status.textContent = `Surah ${SURAH_NAMES[num - 1]} (${currentAyatList.length} Ayat)`;
-        if (box) {
-          box.innerHTML = currentAyatList.map((a, idx) => `
-            <div id="ayah-row-${idx}" style="padding:6px; border-bottom:1px solid rgba(212,175,55,0.18); cursor:pointer;" onclick="playSpecificAyat(${idx})">
-              <div style="font-size:0.6rem; color:var(--gold);">Ayat ${a.num} • Ketik untuk dengar</div>
-              <div class="arabic-text">${a.arab}</div>
-              <div class="trans-text">${a.ms}</div>
-            </div>
-          `).join('');
+                        if (box) {
+          const jumpBar = `<div id="quranJumpBar" style="display:flex; gap:6px; align-items:center; margin-bottom:10px; position:sticky; top:0; background:#0d0d0d; padding:6px; border:1px solid rgba(212,175,55,0.4); border-radius:10px; z-index:5;">
+            <input type="number" id="jumpAyatInput" min="1" max="${currentAyatList.length}" placeholder="No. Ayat (1-${currentAyatList.length})" onkeydown="if(event.key==='Enter') jumpToAyat()" style="flex:1; background:#1a1a1a; color:#fff; border:1px solid #D4AF37; border-radius:8px; padding:6px 10px; font-size:12px;">
+            <button type="button" onclick="jumpToAyat()" style="background:linear-gradient(135deg,#D4AF37,#AA771C); color:#000; border:none; border-radius:8px; padding:6px 12px; font-weight:bold; font-size:12px; cursor:pointer;">🔍 Pergi</button>
+          </div>`;
+          box.innerHTML = jumpBar + currentAyatList.map((a, idx) => {
+            const wordsHtml = a.arab.trim().split(/\s+/).map((w, wIdx) => 
+              `<span id="word-${idx}-${wIdx}" class="quran-word" style="display:inline-block; padding:0 3px; border-radius:4px; color:#F8FAFC; transition:all 0.12s ease;">${w}</span>`
+            ).join(' ');
+            return `
+              <div id="ayah-row-${idx}" class="ayah-item-row" style="padding:10px 8px; border-bottom:1px solid rgba(212,175,55,0.18); border-radius:8px; cursor:pointer; transition:background 0.2s;" onclick="playSpecificAyat(${idx})">
+                <div style="font-size:0.65rem; color:#D4AF37; margin-bottom:4px;">Ayat ${a.num} • Ketik untuk dengar</div>
+                <div class="arabic-text" style="color:#F8FAFC; line-height:2.1;">${wordsHtml}</div>
+                <div class="trans-text" style="color:#CBD5E1; margin-top:4px;">${a.ms}</div>
+              </div>
+            `;
+          }).join('');
         }
       }).catch(() => {
         if (status) status.textContent = 'Mod Offline: Sambung internet untuk muat surah penuh.';
       });
     }
 
+    function jumpToAyat() {
+      const input = document.getElementById('jumpAyatInput');
+      if (!input || !currentAyatList.length) return;
+      const num = parseInt(input.value, 10);
+      if (isNaN(num) || num < 1 || num > currentAyatList.length) {
+        input.style.borderColor = '#ff4d4d';
+        setTimeout(() => { input.style.borderColor = '#D4AF37'; }, 1000);
+        return;
+      }
+      playSpecificAyat(num - 1);
+    }
+
     function playSpecificAyat(idx) {
       if (!currentAyatList[idx]) return;
       currentAyatIdx = idx;
-      document.querySelectorAll('#quranAyatContainer > div').forEach(d => d.style.background = 'transparent');
+      document.querySelectorAll('#quranAyatContainer .ayah-item-row').forEach(d => {
+        d.style.background = 'transparent';
+        d.style.borderRight = 'none';
+      });
+      document.querySelectorAll('.quran-word').forEach(w => {
+        w.style.setProperty('color', '#F8FAFC', 'important');
+        w.style.background = 'transparent';
+        w.style.textShadow = 'none';
+      });
       const activeRow = document.getElementById('ayah-row-' + idx);
       if (activeRow) {
-        activeRow.style.background = 'rgba(212, 175, 55, 0.14)';
-        activeRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        activeRow.style.background = '#1F242D';
+        activeRow.style.borderRight = '3px solid #FFD700';
+        activeRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+      const words = activeRow ? activeRow.querySelectorAll('.quran-word') : [];
       quranAudio.src = currentAyatList[idx].audio;
+      
+      const updateKaraoke = () => {
+        if (quranAudio.paused || !quranAudio.duration || !words.length) return;
+        const progress = quranAudio.currentTime / quranAudio.duration;
+        const activeWordIdx = Math.min(words.length - 1, Math.floor(progress * words.length));
+        words.forEach((w, i) => {
+          if (i === activeWordIdx) {
+            w.style.setProperty('color', '#FFD700', 'important');
+            w.style.background = 'rgba(255, 215, 0, 0.22)';
+            w.style.textShadow = '0 0 8px rgba(255, 215, 0, 0.6)';
+          } else if (i < activeWordIdx) {
+            w.style.setProperty('color', '#94A3B8', 'important');
+            w.style.background = 'transparent';
+            w.style.textShadow = 'none';
+          } else {
+            w.style.setProperty('color', '#F8FAFC', 'important');
+            w.style.background = 'transparent';
+            w.style.textShadow = 'none';
+          }
+        });
+        requestAnimationFrame(updateKaraoke);
+      };
+
+      quranAudio.onplay = () => requestAnimationFrame(updateKaraoke);
+      quranAudio.ontimeupdate = updateKaraoke;
       quranAudio.play().catch(() => {});
       quranAudio.onended = () => {
+        words.forEach(w => {
+          w.style.setProperty('color', '#F8FAFC', 'important');
+          w.style.background = 'transparent';
+          w.style.textShadow = 'none';
+        });
         if (quranAutoPlay && currentAyatIdx + 1 < currentAyatList.length) {
           playSpecificAyat(currentAyatIdx + 1);
         }
@@ -1618,6 +1679,7 @@ function stopAzanAudio() {
     }
 
     function playCurrentSurahAudio() { playSpecificAyat(currentAyatIdx || 0); }
+
     function stopQuranAudio() { quranAudio.pause(); quranAudio.currentTime = 0; }
 
     /* === 6. KALENDER DWI-MOD DENGAN TITIK NOKTAH BERWARNA (•) === */
