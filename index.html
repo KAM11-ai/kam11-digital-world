@@ -1127,7 +1127,9 @@
             <div class="gold-divider-diamond"></div>
             <div class="gold-divider-line"></div>
           </div>
-        </div>
+        </div> 
+        
+
 
         <!-- 1. DEKLARASI & PENAFIAN LIABILITI RASMI (4 KLAUSA PERUNDANGAN) -->
         <div style="width:100%; background:rgba(255,255,255,0.03); border:1px solid var(--gold-border); border-radius:12px; padding:9px 10px; font-size:0.62rem; line-height:1.45; color:var(--text-main);">
@@ -1170,6 +1172,12 @@
           <button type="button" class="gold-action-btn" onclick="closeCreatorPlaque()">◀ TUTUP &amp; KEMBALI KE APLIKASI</button>
         </div>
       </div>
+<div style="text-align: center; padding: 6px 0 12px 0;">
+    <button type="button" onclick="kongsiAplikasiKAM11()" style="background: linear-gradient(135deg, #D4AF37, #AA771C); color: #000; border: 1px solid #FFF2B2; padding: 5px 14px; border-radius: 16px; font-weight: bold; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        Kongsi Aplikasi
+    </button>
+</div>
 
     </div>
   </div>
@@ -1229,8 +1237,6 @@
 /* === 2. ENJIN AUDIO AZAN (CDN CORS + MAQAM HIJAZ OFFLINE SYNTH) === */
 let azanEnabled = localStorage.getItem('kam11_azan_on') !== 'false';
 let azanAudioObj = new Audio('azan.mp3');
-azanAudioObj.crossOrigin = 'anonymous';
-azanAudioObj.crossOrigin = 'anonymous';
 azanAudioObj.preload = 'auto';
 let audioCtx = null;
 let chimeInterval = null;
@@ -1980,10 +1986,23 @@ if (ring) ring.style.transform = `rotate(${-heading}deg)`;
       const ov = document.getElementById('creatorPlaqueOverlay');
       if (ov) ov.classList.remove('open');
     }
+function kongsiAplikasiKAM11() {
+    const tajuk = 'KAM11 DIGITAL WORLD — Tazkiyatun Nafs & Al-Quran';
+    const teks = 'Assalamualaikum, jom amalkan ibadah harian, waktu solat tepat, arah kiblat & bacaan Al-Quran di aplikasi KAM11 Digital World:';
+    const pautan = window.location.href.startsWith('http') ? window.location.href.split('?')[0] : 'https://github.io';
+    if (navigator.share) {
+        navigator.share({ title: tajuk, text: teks, url: pautan }).catch(() => {});
+    } else {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(teks + ' ' + pautan);
+            alert('Pautan aplikasi telah disalin! Anda boleh tampal di WhatsApp, Telegram, Facebook atau TikTok.');
+        }
+        window.open('https://wa.me' + encodeURIComponent(teks + ' ' + pautan), '_blank');
+    }
+}
 
     /* === 11. PERMULAAN APLIKASI & PAUTAN RASMI PENUH === */
     window.addEventListener('DOMContentLoaded', () => {
-azanAudioObj.src = ['https://', 'cdn.islamic.network/adhan/audio/128/ar.alafasy.mp3'].join('');
 
       const wa = document.getElementById('linkCreatorWa');
       const tt = document.getElementById('linkCreatorTt');
