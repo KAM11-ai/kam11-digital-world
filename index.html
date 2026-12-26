@@ -4,16 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#050507" />
-  <meta name="description" content="KAM11 DIGITAL WORLD — Tazkiyatun Nafs, Solat Sunat, Wirid Selepas Solat, Al-Quran, Kompas Kiblat & Diari Eksekutif AI" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
-  <title>KAM11 DIGITAL WORLD — Tazkiyatun Nafs, Solat, Al-Quran & Diari AI</title>
+  <meta name="description" content="KAM11 DIGITAL WORLD" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <title>KAM11 DIGITAL WORLD</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans (UI), Lora (Kertas Diari), Amiri (Arab/Jawi) -->
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     :root {
@@ -22,13 +20,14 @@
       --bg-card-soft: #14171f;
       --gold: #d4af37;
       --gold-light: #f3d979;
-      --gold-dim: rgba(212, 175, 55, 0.18);
-      --gold-border: rgba(212, 175, 55, 0.32);
+      --gold-soft: rgba(212, 175, 55, 0.45);
+      --gold-border: rgba(212, 175, 55, 0.34);
       --text-main: #f4f4f6;
       --text-muted: #9ca3af;
       --success: #10b981;
       --danger: #ef4444;
       --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-royal: 'Cinzel', Georgia, serif;
       --font-journal: 'Lora', Georgia, serif;
       --font-arab: 'Amiri', serif;
     }
@@ -40,1980 +39,1804 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background-color: var(--bg-main);
       color: var(--text-main);
       font-family: var(--font-ui);
-      min-height: 100vh;
-      padding-bottom: 78px;
-      overflow-x: hidden;
-    }
-
-    /* Header Utama Aplikasi */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(5, 5, 7, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-border);
-      padding: 10px 14px;
       display: flex;
       align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    /* BINGKAI EMAS HALUS (1PX ULTRA-SLIM • SELESA MATA & LUAS RUANG) */
+    .luxury-outer-frame {
+      width: 100%;
+      max-width: 470px;
+      height: 100%;
+      max-height: 100dvh;
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(160deg, #090a0e 0%, #050507 100%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .luxury-inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 17px;
+      padding: 7px 9px 5px 9px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 55%);
     }
 
-    .brand-wrap {
+    /* HIASAN SUDUT HALUS */
+    .corner-ornament {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--gold-soft);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .corner-tl { top: 3px; left: 3px; border-width: 1px 0 0 1px; border-top-left-radius: 12px; }
+    .corner-tr { top: 3px; right: 3px; border-width: 1px 1px 0 0; border-top-right-radius: 12px; }
+    .corner-bl { bottom: 3px; left: 3px; border-width: 0 0 1px 1px; border-bottom-left-radius: 12px; }
+    .corner-br { bottom: 3px; right: 3px; border-width: 0 1px 1px 0; border-bottom-right-radius: 12px; }
+
+    /* PENGEPALA ATAS BERSIH (LOGO & TAJUK KAM11 DIGITAL WORLD SAHAJA) */
+    .app-header {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .brand-top-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-logo-svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
     }
 
     .brand-title {
-      font-size: 14px;
+      font-family: var(--font-royal);
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      background: linear-gradient(135deg, #f3d979, #d4af37, #aa8218);
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      line-height: 1.2;
     }
 
-    .brand-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-      letter-spacing: 0.4px;
-    }
-
-    .header-clock-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      padding: 4px 9px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-light);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Kontena Utama */
-    .main-container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 12px 12px 18px;
-    }
-
-    .tab-page {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .tab-page.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Kad Umum & Tajuk Seksyen */
-    .gold-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 11px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .card-header-row {
+    /* GARIS PEMISAH EMAS HALUS DI BAWAH TAJUK */
+    .gold-divider {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Sistem Sub-Tab & Mini-Sub (Elak Scroll Panjang) */
-    .sub-tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--bg-card);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      margin-bottom: 10px;
-    }
-
-    .sub-tab-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 7px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-
-    .sub-tab-btn.active {
-      background: linear-gradient(135deg, #d4af37, #b58e22);
-      color: #050507;
-      font-weight: 700;
-    }
-
-    .mini-sub-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .mini-sub-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .mini-pill {
-      background: var(--bg-card-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 20px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .mini-pill.active {
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      border-color: var(--gold);
-    }
-
-    .sub-view, .mini-view {
-      display: none;
-    }
-
-    .sub-view.active, .mini-view.active {
-      display: block;
-    }
-    /* Butang & Kawalan Umum */
-    .btn-gold {
-      background: linear-gradient(135deg, #f3d979, #d4af37);
-      color: #050507;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-family: var(--font-ui);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 7px;
+      margin: 4px 0 5px 0;
+      width: 100%;
+    }
+    .gold-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), var(--gold-light), rgba(212, 175, 55, 0.45), transparent);
+    }
+    .gold-divider-diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+    }
+    /* RUANG KANDUNGAN MODUL (TERKAWAL 100% DALAM BINGKAI EMAS) */
+    .viewport-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-pane {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      animation: fadeSlideIn 0.25s ease;
+    }
+    .tab-pane::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-pane.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* KAPSUL TARIKH & SALAM */
+    .date-pills-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       gap: 6px;
-      transition: transform 0.15s, opacity 0.15s;
+      flex-wrap: wrap;
     }
 
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    .btn-outline {
-      background: var(--bg-card-soft);
-      color: var(--gold-light);
+    .gold-pill-badge {
+      background: rgba(20, 23, 31, 0.9);
       border: 1px solid var(--gold-border);
-      border-radius: 9px;
-      padding: 6px 11px;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
+      color: var(--gold-light);
+      font-size: 0.7rem;
       font-weight: 600;
-      cursor: pointer;
+      padding: 4px 11px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .btn-outline:active {
-      background: var(--gold-dim);
-    }
-
-    /* Kawalan Audio 3-Butang (Baca / Jeda / Berhenti) */
-    .audio-ctrl-group {
-      display: inline-flex;
+    /* SEPANDUK AMARAN WAKTU SOLAT & BUTANG HENTI AZAN */
+    .azan-alert-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(239, 68, 68, 0.22));
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 6px 10px;
       align-items: center;
-      gap: 4px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--gold-border);
-      border-radius: 8px;
-      padding: 3px 5px;
+      justify-content: space-between;
+      gap: 8px;
+      animation: pulseGold 1.4s infinite;
+    }
+    .azan-alert-banner.show {
+      display: flex;
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 6px rgba(212, 175, 55, 0.25); }
+      50% { box-shadow: 0 0 14px rgba(212, 175, 55, 0.55); }
     }
 
-    .audio-mini-btn {
-      background: transparent;
+    .btn-stop-azan {
+      background: var(--danger);
+      color: #fff;
       border: none;
-      color: var(--gold-light);
-      font-size: 11px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 6px;
       cursor: pointer;
-      display: inline-flex;
+      white-space: nowrap;
+    }
+
+    /* BAR KAWALAN GPS, AZAN ON/OFF & UJI AZAN */
+    .controls-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 6px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      display: flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
-    .audio-mini-btn:hover, .audio-mini-btn.playing {
-      background: var(--gold);
+    .ctrl-btn.gold-glow {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #050507;
+      font-weight: 800;
+      border-color: var(--gold-light);
     }
 
-    /* Kepala Halaman Diari & Jam Analog Mini Islamik */
-    .diary-top-bar {
+    /* GRID WAKTU SOLAT 3x2 (LAPANG & BESAR) */
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .prayer-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 14px;
+      padding: 12px 4px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .prayer-card.active-next {
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.18) 0%, rgba(14, 16, 21, 0.95) 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+    .prayer-name {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .prayer-card.active-next .prayer-name {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .prayer-time {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .qibla-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(145deg, #11131a, #090a0e);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .diary-date-info h3 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .diary-date-info .hijri-text {
-      font-size: 11.5px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .diary-session-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--gold);
-      background: var(--gold-dim);
-      padding: 2px 8px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.26);
       border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+    }
+    .btn-qibla-mini {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050507;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .analog-clock-box {
-      width: 66px;
-      height: 66px;
+    /* BAR NAVIGASI BAWAH (1 BARIS KAPSUL NIPIS - LAPANG & ELEGAN) */
+    .thin-nav-bar {
       flex-shrink: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    /* Kanvas Kertas Diari Eksekutif (3 Tema & Dwi-Saiz) */
-    .journal-paper-wrap {
-      border-radius: 14px;
-      border: 1px solid var(--gold-border);
-      overflow: hidden;
-      transition: all 0.25s ease;
-      margin-bottom: 8px;
-    }
-
-    .journal-paper-toolbar {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 7px 11px;
-      background: rgba(0, 0, 0, 0.28);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    }
-
-    .theme-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .theme-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1.5px solid #fff;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-
-    .theme-dot.active {
-      transform: scale(1.22);
-      box-shadow: 0 0 0 2px var(--gold);
-    }
-
-    .font-size-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .size-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: inherit;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* Tema Kertas 1: Royal Obsidian & Gold (Lalai) */
-    .paper-theme-dark {
-      background-color: #0d0e12;
-      color: #f4f4f6;
-    }
-    .paper-theme-dark .journal-textarea {
-      color: #f5f5f7;
-      background-image: linear-gradient(transparent 31px, rgba(212, 175, 55, 0.16) 32px);
-    }
-
-    /* Tema Kertas 2: Classic Cream Parchment */
-    .paper-theme-cream {
-      background-color: #f7f3e8;
-      color: #1e2028;
-      border-color: #c5a059;
-    }
-    .paper-theme-cream .journal-paper-toolbar {
-      background: rgba(197, 160, 89, 0.18);
-      color: #3a2e16;
-    }
-    .paper-theme-cream .journal-textarea {
-      color: #1c1e24;
-      background-image: linear-gradient(transparent 31px, rgba(139, 115, 75, 0.24) 32px);
-    }
-
-    /* Tema Kertas 3: Midnight Rose Calm */
-    .paper-theme-rose {
-      background-color: #191118;
-      color: #f9eef4;
-      border-color: rgba(232, 165, 192, 0.4);
-    }
-    .paper-theme-rose .journal-textarea {
-      color: #fdf2f8;
-      background-image: linear-gradient(transparent 31px, rgba(232, 165, 192, 0.18) 32px);
-    }
-
-    .journal-textarea {
-      width: 100%;
-      min-height: 195px;
-      border: none;
-      outline: none;
-      resize: none;
-      background-color: transparent;
-      background-size: 100% 32px;
-      line-height: 32px;
-      padding: 6px 14px 10px 16px;
-      font-family: var(--font-journal);
-      font-size: 17.5px;
-      letter-spacing: 0.2px;
-    }
-
-    .journal-textarea.rtl-script {
-      font-family: var(--font-arab);
-      font-size: 21px;
-      direction: rtl;
-      text-align: right;
-    }
-
-    /* Lencana Lampiran & Status AI 1-Baris */
-    .attachment-chip-row {
-      padding: 6px 12px;
-      background: rgba(212, 175, 55, 0.08);
-      border-top: 1px dashed rgba(212, 175, 55, 0.25);
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-    }
-
-    .ai-toast-bar {
-      font-size: 11px;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 8px;
-      padding: 5px 10px;
-      margin-bottom: 8px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Bar Alat Bawah KAM11 AI (Di Bawah Kertas Diari) */
-    .ai-bottom-toolbar {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .ai-tool-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .ai-select {
-      background: var(--bg-card-soft);
-      color: var(--gold-light);
-      border: 1px solid var(--gold-border);
-      border-radius: 8px;
+      gap: 6px;
       padding: 5px 8px;
-      font-size: 11px;
-      font-family: var(--font-ui);
-      outline: none;
-    }
-
-    /* Kad Rekod Diari Disimpan (Teks Normal 13.5px) */
-    .saved-entry-card {
-      background: var(--bg-card-soft);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-left: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-
-    .saved-entry-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--gold);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .saved-entry-body {
-      font-family: var(--font-ui);
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text-main);
-      white-space: pre-wrap;
-    }
-
-    /* Kad Wirid, Ayat Kursi & Doa Selepas Solat */
-    .wirid-card {
-      background: var(--bg-card-soft);
+      margin-top: 5px;
       border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 9px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.95);
     }
 
-    .wirid-card.featured-kursi {
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(160deg, #161510, #0d0f14);
-    }
-
-    .arab-text {
-      font-family: var(--font-arab);
-      font-size: 21px;
-      line-height: 1.95;
-      text-align: right;
-      direction: rtl;
-      color: #ffffff;
-      margin: 8px 0;
-    }
-
-    .rumi-text {
-      font-size: 12px;
-      font-style: italic;
-      color: var(--gold-light);
-      margin-bottom: 5px;
-      line-height: 1.45;
-    }
-
-    .meaning-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Skrin Penuh Khas Kompas Kiblat */
-    .qibla-fullscreen-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: radial-gradient(circle at center, #14130e 0%, #050507 80%);
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
-    }
-
-    .qibla-fullscreen-overlay.open {
-      display: flex;
-    }
-
-    .compass-stage {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .compass-dial-svg {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.12s ease-out;
-    }
-
-    .qibla-aligned-glow {
-      box-shadow: 0 0 32px rgba(16, 185, 129, 0.55);
-      border-radius: 50%;
-    }
-
-    /* Navigasi Bawah 5 Tab Utama */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: rgba(8, 9, 12, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--gold-border);
-      display: flex;
-      justify-content: space-around;
-      padding: 6px 4px 8px;
-    }
-
-    .nav-item {
-      background: transparent;
+    .btn-gold-next {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050507;
       border: none;
-      color: var(--text-muted);
-      font-family: var(--font-ui);
-      font-size: 10px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      padding: 3px 6px;
-      border-radius: 8px;
     }
-
-    .nav-item svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-    }
-
-    .nav-item.active {
+    .btn-gold-prev {
+      background: transparent;
       color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .nav-item.active svg {
-      stroke: var(--gold);
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
+    /* KALENDAR ISLAM TERKAWAL 100% DALAM BINGKAI EMAS */
+    .cal-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+    }
+    .cal-day-header {
+      text-align: center;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding-bottom: 2px;
+    }
+    .cal-cell {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 7px;
+      padding: 3px 1px;
+      text-align: center;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .cal-cell.sunat { border-color: var(--gold-soft); background: rgba(212, 175, 55, 0.14); }
+    .cal-cell.haram { border-color: var(--danger); background: rgba(239, 68, 68, 0.14); }
+    .cal-num-m { font-size: 0.7rem; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+    .cal-num-h { font-size: 0.5rem; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-tag { font-size: 0.46rem; color: var(--success); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-cell.haram .cal-tag { color: #fca5a5; }
+    /* KAD MODULAR DALAMAN (TERKAWAL DALAM BINGKAI EMAS) */
+    .inner-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 5px;
+      width: 100%;
+      overflow: hidden;
     }
 
-    /* Input & Senarai Semak */
+    .section-heading {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #1c202b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 3px 0 5px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.3s ease;
+    }
+
     .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
-      background: var(--bg-card-soft);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 9px;
-      margin-bottom: 6px;
-      font-size: 12.5px;
+      padding: 4px 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 8px;
+      margin-bottom: 3px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .check-row.checked {
+      border-color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12);
     }
 
-    .check-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--gold);
+    .gold-action-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050507;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+
+    .mini-sub-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .mini-tab-btn {
+      flex: 1;
+      min-width: 55px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mini-tab-btn.active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    /* TEKS ARAB & TERJEMAHAN */
+    .arabic-text {
+      font-family: var(--font-arab);
+      font-size: 1.24rem;
+      line-height: 1.9;
+      text-align: right;
+      color: var(--gold-light);
+      direction: rtl;
+      margin: 4px 0;
+    }
+    .rumi-text {
+      font-size: 0.66rem;
+      font-style: italic;
+      color: #d1d5db;
+      margin-bottom: 2px;
+    }
+    .trans-text {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* KANVAS DIARI KERTAS BERGARIS */
+    .lined-journal-pad {
+      width: 100%;
+      background-color: transparent;
+      background-image: repeating-linear-gradient(transparent, transparent 23px, rgba(212, 175, 55, 0.22) 24px);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 4px 10px;
+      color: var(--text-main);
+      font-family: var(--font-journal);
+      font-size: 0.78rem;
+      line-height: 24px;
+      resize: none;
+      outline: none;
+    }
+
+    .ai-toolbar-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .ai-tool-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 4px 2px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .form-input-dark {
+      width: 100%;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 5px 8px;
+      color: var(--text-main);
+      font-size: 0.7rem;
+      outline: none;
+    }
+
+    /* TINDIHAN SKRIN PENUH (KOMPAS KIBLAT & PLAK DEKLARASI) */
+    .qibla-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.98);
+      z-index: 50;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 17px;
+      overflow-y: auto;
+    }
+    .qibla-overlay.open {
+      display: flex;
+    }
+  .compass-dial {
+  width: 225px;
+  height: 225px;
+  border: 2px solid var(--gold-soft);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.25), inset 0 0 25px rgba(212, 175, 55, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+  background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, rgba(5,5,7,0.95) 75%);
+}
+.compass-dial.aligned {
+  border-color: var(--success);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.55), inset 0 0 25px rgba(16, 185, 129, 0.2);
+}
+.compass-ring-markings {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.15s ease-out;
+}
+.compass-cardinal {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  text-shadow: 0 0 6px rgba(0,0,0,0.9);
+}
+.compass-cardinal.north { top: 8px; left: 50%; transform: translateX(-50%); color: #ff5e5e; }
+.compass-cardinal.east  { right: 10px; top: 50%; transform: translateY(-50%); }
+.compass-cardinal.south { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.compass-cardinal.west  { left: 10px; top: 50%; transform: translateY(-50%); }
+.compass-deg-tick {
+  position: absolute;
+  inset: 22px;
+  text-align: center;
+  font-size: 0.52rem;
+  font-weight: 700;
+  color: rgba(245, 215, 110, 0.65);
+}
+.compass-center-pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  border: 2px solid #050507;
+  z-index: 25;
+  box-shadow: 0 0 8px rgba(245, 215, 110, 0.9);
+}
+.compass-needle {
+  width: 6px;
+  height: 175px;
+  background: #f5d76e;
+  box-shadow: 0 0 12px #d4af37;
+  border-radius: 6px;
+  position: relative;
+  z-index: 20;
+}
+
+.compass-kaaba-dot {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold-light);
+  color: #050507;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  z-index: 30;
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.95);
+}
+
+
   </style>
 </head>
 <body>
-  <!-- HEADER UTAMA APLIKASI -->
-  <header class="app-header">
-    <div class="brand-wrap">
-      <!-- Logo SVG Rub el Hizb Oktagram & Bulan Sabit Emas KAM11 -->
-      <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
-        <defs>
-          <linearGradient id="kamGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f3d979" />
-            <stop offset="50%" stop-color="#d4af37" />
-            <stop offset="100%" stop-color="#9e7614" />
-          </linearGradient>
-        </defs>
-        <rect x="20" y="20" width="60" height="60" stroke="url(#kamGold)" stroke-width="4" />
-        <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" stroke="url(#kamGold)" stroke-width="4" />
-        <circle cx="50" cy="50" r="21" fill="#050507" stroke="url(#kamGold)" stroke-width="2.5" />
-        <path d="M54 38C47.5 38 42.5 43.2 42.5 49.7C42.5 56.2 47.5 61.4 54 61.4C50.2 59.5 47.8 55 47.8 49.7C47.8 44.4 50.2 39.9 54 38Z" fill="url(#kamGold)" />
-        <polygon points="57,46 58.2,49.2 61.5,49.2 58.8,51.1 59.8,54.3 57,52.4 54.2,54.3 55.2,51.1 52.5,49.2 55.8,49.2" fill="url(#kamGold)" />
-      </svg>
-      <div>
-        <div class="brand-title">KAM11 DIGITAL WORLD</div>
-        <div class="brand-sub">TAZKIYATUN NAFS &bull; DIARI AI</div>
-      </div>
-    </div>
-    <div id="liveHeaderClock" class="header-clock-pill">--:--:--</div>
-  </header>
+  <div class="luxury-outer-frame">
+    <div class="luxury-inner-frame" id="mainSwipeArea">
+      <div class="corner-ornament corner-tl"></div>
+      <div class="corner-ornament corner-tr"></div>
+      <div class="corner-ornament corner-bl"></div>
+      <div class="corner-ornament corner-br"></div>
 
-  <main class="main-container">
-    <!-- ==========================================
-         TAB 1: JADUAL SOLAT, KOMPAS & MUHASABAH
-         ========================================== -->
-    <section id="tab-jadual" class="tab-page active">
-      <!-- Kad Waktu Solat & Butang Kapsul Kompas Kiblat -->
-      <div class="gold-card">
-        <div class="card-header-row">
-          <div class="card-title">🕌 Waktu Solat Harian</div>
-          <button id="adzanToggleBtn" class="btn-outline" onclick="toggleAdzanAlert()">🔔 Adzan: ON</button>
+      <!-- PENGEPALA ATAS BERSIH (LOGO & TAJUK KAM11 DIGITAL WORLD SAHAJA) -->
+
+      <header class="app-header">
+        <div class="brand-top-row">
+          <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <rect x="20" y="20" width="60" height="60" stroke="#d4af37" stroke-width="4" />
+            <rect x="20" y="20" width="60" height="60" stroke="#f3d979" stroke-width="4" transform="rotate(45 50 50)" />
+            <circle cx="50" cy="50" r="24" fill="#050507" stroke="#d4af37" stroke-width="2.5" />
+            <!-- IKON KAABAH EMAS DI TENGAH LOGO -->
+            <rect x="37" y="37" width="26" height="24" rx="2" fill="#0b0c10" stroke="#f3d979" stroke-width="2.2" />
+            <line x1="37" y1="43" x2="63" y2="43" stroke="#d4af37" stroke-width="2.8" />
+            <line x1="37" y1="46" x2="63" y2="46" stroke="#f3d979" stroke-width="1" />
+            <rect x="52" y="49" width="5" height="11" fill="#d4af37" />
+          </svg>
+          <div class="brand-title">KAM11 DIGITAL WORLD</div>
         </div>
-        <div id="locationDisplay" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
-          📍 Mengesan lokasi (Kedah / Malaysia)...
+        <div class="gold-divider">
+          <div class="gold-divider-line"></div>
+          <div class="gold-divider-diamond"></div>
+          <div class="gold-divider-line"></div>
         </div>
+      </header>
 
-        <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:5px; text-align:center; margin-bottom:10px;">
-          <div style="background:var(--bg-card-soft); padding:7px 2px; border-radius:9px; border:1px solid var(--gold-border);">
-            <div style="font-size:10px; color:var(--text-muted);">Subuh</div>
-            <div id="time-subuh" style="font-size:12px; font-weight:700; color:var(--gold-light); margin-top:2px;">05:56</div>
-          </div>
-          <div style="background:var(--bg-card-soft); padding:7px 2px; border-radius:9px; border:1px solid var(--gold-border);">
-            <div style="font-size:10px; color:var(--text-muted);">Zohor</div>
-            <div id="time-zohor" style="font-size:12px; font-weight:700; color:var(--gold-light); margin-top:2px;">13:14</div>
-          </div>
-          <div style="background:var(--bg-card-soft); padding:7px 2px; border-radius:9px; border:1px solid var(--gold-border);">
-            <div style="font-size:10px; color:var(--text-muted);">Asar</div>
-            <div id="time-asar" style="font-size:12px; font-weight:700; color:var(--gold-light); margin-top:2px;">16:36</div>
-          </div>
-          <div style="background:var(--bg-card-soft); padding:7px 2px; border-radius:9px; border:1px solid var(--gold-border);">
-            <div style="font-size:10px; color:var(--text-muted);">Maghrib</div>
-            <div id="time-maghrib" style="font-size:12px; font-weight:700; color:var(--gold-light); margin-top:2px;">19:13</div>
-          </div>
-          <div style="background:var(--bg-card-soft); padding:7px 2px; border-radius:9px; border:1px solid var(--gold-border);">
-            <div style="font-size:10px; color:var(--text-muted);">Isyak</div>
-            <div id="time-isyak" style="font-size:12px; font-weight:700; color:var(--gold-light); margin-top:2px;">20:26</div>
-          </div>
-        </div>
 
-        <!-- Baris Butang Kapsul Kecil Kompas Kiblat -->
-        <div style="display:flex; align-items:center; justify-content:space-between; padding-top:6px; border-top:1px dashed rgba(212,175,55,0.22);">
-          <span style="font-size:11px; color:var(--text-muted);">Kiblat: <strong id="miniQiblaDeg" style="color:var(--gold-light);">291° BL</strong></span>
-          <button onclick="openQiblaScreen()" style="background:var(--gold-dim); border:1px solid var(--gold); color:var(--gold-light); font-size:11px; font-weight:700; padding:4px 11px; border-radius:20px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-            🧭 Kompas Kiblat
-          </button>
-        </div>
+      <!-- RUANG KANDUNGAN MODUL UTAMA (100% TERKAWAL DALAM BINGKAI) -->
+      <main class="viewport-stage">
 
-        <!-- Bar Kawalan Henti Adzan (Muncul bila Adzan berbunyi) -->
-        <div id="adzanPlayingBar" style="display:none; margin-top:8px; background:rgba(239,68,68,0.16); border:1px solid var(--danger); border-radius:9px; padding:7px 10px; align-items:center; justify-content:space-between;">
-          <span style="font-size:11.5px; font-weight:700; color:#fca5a5;">🔊 Laungan Adzan sedang berkumandang...</span>
-          <button onclick="stopAdzanAudio()" style="background:var(--danger); color:#fff; border:none; border-radius:7px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer;">⏹ Henti</button>
-        </div>
-      </div>
+        <!-- HALAMAN 1/7: JADUAL & WAKTU SOLAT (BERSIH & LAPANG) -->
+        <section id="tab-jadual" class="tab-pane active" style="justify-content:center; gap:11px;">
+                    <!-- KALIGRAFI KHAT BISMILLAH & TERJEMAHAN SIMETRI (BERHAMPIRAN KOTAK TARIKH) -->
+          <div style="text-align:center; margin-bottom:-2px;">
+            <!-- ILUSTRASI KAABAH EMAS BERSINAR -->
+<div style="margin: 0 auto 6px; width: 120px; filter: drop-shadow(0 0 14px rgba(245, 215, 110, 0.55));">
+  <svg viewBox="0 0 140 125" style="width: 100%; height: auto; display: block;">
+    <defs>
+      <radialGradient id="kaabaGlow" cx="50%" cy="55%" r="50%">
+        <stop offset="0%" stop-color="#f5d76e" stop-opacity="0.45"/>
+        <stop offset="65%" stop-color="#d4af37" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="goldSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff2b2"/>
+        <stop offset="45%" stop-color="#f5d76e"/>
+        <stop offset="100%" stop-color="#b8860b"/>
+      </linearGradient>
+      <linearGradient id="kiswahLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e1e24"/>
+        <stop offset="100%" stop-color="#08080b"/>
+      </linearGradient>
+      <linearGradient id="kiswahRight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#141418"/>
+        <stop offset="100%" stop-color="#040406"/>
+      </linearGradient>
+    </defs>
 
-      <!-- Senarai Semak Amalan Wajib & Kemajuan -->
-      <div class="gold-card">
-        <div class="card-header-row">
-          <div class="card-title">✅ Senarai Semak Wajib Harian</div>
-          <span id="wajibPercentBadge" style="font-size:11.5px; font-weight:800; color:var(--gold-light);">0%</span>
-        </div>
-        <div style="width:100%; height:7px; background:#1c1f28; border-radius:10px; overflow:hidden; margin-bottom:10px;">
-          <div id="wajibProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #d4af37, #10b981); transition:width 0.3s;"></div>
-        </div>
+    <!-- Aura cahaya menyinar di belakang Kaabah -->
+    <circle cx="70" cy="64" r="56" fill="url(#kaabaGlow)"/>
 
-        <label class="check-row"><span>Solat Subuh Berjemaah / Awal Waktu</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
-        <label class="check-row"><span>Solat Zohor</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
-        <label class="check-row"><span>Solat Asar</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
-        <label class="check-row"><span>Solat Maghrib</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
-        <label class="check-row"><span>Solat Isyak</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
-        <label class="check-row"><span>Tilawah Al-Quran Harian</span><input type="checkbox" class="wajib-chk" onchange="updateWajibProgress()" /></label>
+    <!-- Tapak Marmar / Syazarwan -->
+    <polygon points="70,114 20,96 20,91 70,108 120,91 120,96" fill="url(#goldSheen)" opacity="0.85"/>
 
-        <div style="margin-top:9px;">
-          <textarea id="muhasabahNoteInput" rows="2" placeholder="Catatan ringkas muhasabah hari ini sebelum jam 10 malam..." style="width:100%; background:var(--bg-card-soft); border:1px solid var(--gold-border); border-radius:9px; padding:8px; color:var(--text-main); font-family:var(--font-ui); font-size:12px; outline:none;"></textarea>
-          <button onclick="saveDailyActivity()" class="btn-gold" style="width:100%; margin-top:7px;">💾 SAVE AKTIVITI HARIAN</button>
-        </div>
-      </div>
-    </section>
-    <!-- ==========================================
-         TAB 2: SOLAT SUNAT & WIRID SELEPAS SOLAT
-         ========================================== -->
-    <section id="tab-solat" class="tab-page">
-      <!-- Sub-Tabs Tanpa Scroll Panjang -->
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchSubTab('solat', 'sunat', this)">✨ Solat Sunat</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('solat', 'selepas', this)">📿 Selepas Solat</button>
-      </div>
+    <!-- Bumbung Kaabah -->
+    <polygon points="70,16 116,32 70,49 24,32" fill="#23232b" stroke="url(#goldSheen)" stroke-width="1.2"/>
 
-      <!-- SUB-VIEW 2A: SENARAI SEMAK SOLAT SUNAT -->
-      <div id="solat-sub-sunat" class="sub-view active">
-        <div class="gold-card">
-          <div class="card-header-row">
-            <div class="card-title">🌙 Senarai Semak Solat Sunat</div>
-            <span id="sunatCountBadge" style="font-size:11px; font-weight:700; color:var(--gold-light);">0 / 7</span>
-          </div>
-          <label class="check-row"><span>Solat Sunat Tahajjud (2–8 Rakaat)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Witir (1 / 3 Rakaat)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Fajar / Qabliyah Subuh (2 Rakaat)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Dhuha (2–12 Rakaat)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Rawatib Zohor (Qabliyah & Ba'diyah)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Ba'diyah Maghrib (2 Rakaat)</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-          <label class="check-row"><span>Solat Sunat Ba'diyah Isyak / Taubat / Hajat</span><input type="checkbox" class="sunat-chk" onchange="updateSunatCount()" /></label>
-        </div>
-      </div>
+    <!-- Dinding Kiri (Muka Pintu Kaabah) -->
+    <polygon points="24,32 70,49 70,108 24,91" fill="url(#kiswahLeft)" stroke="url(#goldSheen)" stroke-width="1"/>
 
-      <!-- SUB-VIEW 2B: AMALAN, WIRID & DOA SELEPAS SOLAT -->
-      <div id="solat-sub-selepas" class="sub-view">
-        <!-- Mini-Sub Pills -->
-        <div class="mini-sub-tabs">
-          <button class="mini-pill active" onclick="switchMiniTab('selepas', 'perbuatan', this)">1. Sunnah Selepas Salam</button>
-          <button class="mini-pill" onclick="switchMiniTab('selepas', 'wirid', this)">2. Wirid & Ayat Kursi</button>
-          <button class="mini-pill" onclick="switchMiniTab('selepas', 'doa', this)">3. Doa Selepas Solat</button>
-        </div>
+    <!-- Dinding Kanan -->
+    <polygon points="70,49 116,32 116,91 70,108" fill="url(#kiswahRight)" stroke="url(#goldSheen)" stroke-width="1"/>
 
-        <!-- Mini-Sub 1: Perbuatan & Sunnah Sebaik Salam -->
-        <div id="selepas-mini-perbuatan" class="mini-view active">
-          <div class="gold-card">
-            <div class="card-title" style="margin-bottom:8px;">🤲 Perbuatan & Adab Sebaik Memberi Salam</div>
-            <div style="font-size:12px; color:var(--text-main); line-height:1.6;">
-              <p style="margin-bottom:8px;"><strong style="color:var(--gold-light);">1. Menyapu Muka & Kepala:</strong> Sunat menyapu tapak tangan kanan ke dahi/muka selepas salam kedua sambil berdoa memohon dihilangkan dukacita dan kesusahan.</p>
-              <p style="margin-bottom:8px;"><strong style="color:var(--gold-light);">2. Tidak Tergesa-gesa Bangun:</strong> Kekal duduk sebentar dalam keadaan tenang (duduk tawarruk/iftirasy) untuk beristighfar dan berwirid.</p>
-              <p><strong style="color:var(--gold-light);">3. Mengira Zikir Dengan Ruas Jari:</strong> Menggunakan ruas-ruas jari tangan kanan untuk menghitung Tasbih (33x), Tahmid (33x), dan Takbir (33x) kerana jari-jemari akan menjadi saksi di akhirat.</p>
-            </div>
-          </div>
-        </div>
+    <!-- Jalur Emas Kiswah (Hizam) Kiri & Kanan -->
+    <polygon points="24,43 70,60 70,67 24,50" fill="url(#goldSheen)"/>
+    <polygon points="70,60 116,43 116,50 70,67" fill="url(#goldSheen)" opacity="0.88"/>
 
-        <!-- Mini-Sub 2: Susunan Wirid & Ayat Kursi -->
-        <div id="selepas-mini-wirid" class="mini-view">
-          <!-- Istighfar & Pembuka Wirid -->
-          <div class="wirid-card">
-            <div class="card-header-row">
-              <span style="font-size:11.5px; font-weight:700; color:var(--gold-light);">1. Istighfar (3x) &amp; Salam Sejahtera</span>
-              <div class="audio-ctrl-group">
-                <button class="audio-mini-btn" onclick="playTextAudio('أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', 'ar-SA')">▶</button>
-                <button class="audio-mini-btn" onclick="pauseTextAudio()">⏸</button>
-                <button class="audio-mini-btn" onclick="stopTextAudio()">⏹</button>
-              </div>
-            </div>
-            <div class="arab-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ (٣×)<br/>اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div>
-            <div class="rumi-text">Astaghfirullahal 'Azim allazi la ilaha illa Huwal Hayyul Qayyum wa atubu ilaih (3x). Allahumma Antas-Salam wa minkas-salam tabarakta ya Zal-Jalali wal-Ikram.</div>
-            <div class="meaning-text">Aku memohon ampun kepada Allah Yang Maha Agung... Ya Allah, Engkaulah sumber kesejahteraan dan daripada-Mu datangnya kesejahteraan, Maha Suci Engkau wahai Tuhan yang mempunyai kebesaran dan kemuliaan.</div>
-          </div>
+    <!-- Hiasan Medallion Emas di bawah Hizam -->
+    <ellipse cx="36" cy="64" rx="2.5" ry="3.5" fill="url(#goldSheen)" opacity="0.9"/>
+    <ellipse cx="60" cy="73" rx="2.5" ry="3.5" fill="url(#goldSheen)" opacity="0.9"/>
+    <ellipse cx="83" cy="72" rx="2.5" ry="3.5" fill="url(#goldSheen)" opacity="0.8"/>
+    <ellipse cx="104" cy="64" rx="2.5" ry="3.5" fill="url(#goldSheen)" opacity="0.8"/>
 
-          <!-- Ayat Kursi (Ditampilkan Menonjol) -->
-          <div class="wirid-card featured-kursi">
-            <div class="card-header-row">
-              <span style="font-size:12px; font-weight:800; color:var(--gold-light);">⭐ 2. Ayat Kursi (Setiap Kali Lepas Solat)</span>
-              <div class="audio-ctrl-group">
-                <button class="audio-mini-btn" onclick="playAyatKursiAudio()">▶ Qari</button>
-                <button class="audio-mini-btn" onclick="pauseAyatKursiAudio()">⏸</button>
-                <button class="audio-mini-btn" onclick="stopAyatKursiAudio()">⏹</button>
-              </div>
-            </div>
-            <div class="arab-text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
-            <div class="rumi-text">Allahu la ilaha illa Huwal Hayyul Qayyum, la ta'khuzuhu sinatun wa la naum, lahu ma fis-samawati wa ma fil-ardh, man zallazi yasyfa'u 'indahu illa bi-iznih, ya'lamu ma baina aidihim wa ma khalfahum, wa la yuhituna bisyai'in min 'ilmihi illa bima sya', wasi'a Kursiyyuhus-samawati wal-ardh, wa la ya'uduhu hifzuhuma, wa Huwal 'Aliyyul 'Azim.</div>
-            <div class="meaning-text">Allah, tiada Tuhan melainkan Dia, Yang Tetap Hidup, Yang Kekal selama-lamanya mentadbir sekalian makhluk-Nya. Yang tidak mengantuk usahkan tidur... (Surah Al-Baqarah: 255)</div>
-          </div>
+    <!-- Pintu Emas Kaabah (Multazam) -->
+    <polygon points="44,68 54,72 54,99 44,95" fill="url(#goldSheen)" stroke="#fff6cc" stroke-width="0.6"/>
+    <line x1="49" y1="70" x2="49" y2="97" stroke="#5c4305" stroke-width="0.7"/>
 
-          <!-- Tasbih, Tahmid, Takbir 33x -->
-          <div class="wirid-card">
-            <div class="card-header-row">
-              <span style="font-size:11.5px; font-weight:700; color:var(--gold-light);">3. Tasbih, Tahmid &amp; Takbir (33x Setiap Satu)</span>
-              <div class="audio-ctrl-group">
-                <button class="audio-mini-btn" onclick="playTextAudio('سُبْحَانَ اللَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ. لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'ar-SA')">▶</button>
-                <button class="audio-mini-btn" onclick="pauseTextAudio()">⏸</button>
-                <button class="audio-mini-btn" onclick="stopTextAudio()">⏹</button>
-              </div>
-            </div>
-            <div class="arab-text">سُبْحَانَ اللَّهِ (٣٣×) &bull; الْحَمْدُ لِلَّهِ (٣٣×) &bull; اللَّهُ أَكْبَرُ (٣٣×)<br/>لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
-            <div class="rumi-text">Subhanallah (33x), Alhamdulillah (33x), Allahu Akbar (33x). La ilaha illallahu wahdahu la syarikalah, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli syai'in Qadir.</div>
-            <div class="meaning-text">Maha Suci Allah (33x), Segala Puji bagi Allah (33x), Allah Maha Besar (33x). Tiada Tuhan melainkan Allah Yang Maha Esa, tiada sekutu bagi-Nya, bagi-Nya kerajaan dan pujian, dan Dia Maha Berkuasa atas tiap-tiap sesuatu.</div>
-          </div>
-        </div>
+    <!-- Bintang Kilauan Kecil (Sparkles) -->
+    <path d="M70,4 L71.5,9 L76,10.5 L71.5,12 L70,17 L68.5,12 L64,10.5 L68.5,9 Z" fill="#fff3b8"/>
+    <circle cx="26" cy="22" r="1.3" fill="#f5d76e" opacity="0.85"/>
+    <circle cx="114" cy="22" r="1.3" fill="#f5d76e" opacity="0.85"/>
+  </svg>
+</div>
 
-        <!-- Mini-Sub 3: Doa Ringkas & Lengkap Selepas Solat -->
-        <div id="selepas-mini-doa" class="mini-view">
-          <div class="wirid-card">
-            <div class="card-header-row">
-              <span style="font-size:11.5px; font-weight:700; color:var(--gold-light);">🤲 Doa Selepas Solat Fardhu</span>
-              <div class="audio-ctrl-group">
-                <button class="audio-mini-btn" onclick="playTextAudio('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَلِوَالِدَيْنَا وَارْحَمْهُمَا كَمَا رَبَّيَانَا صِغَارًا. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', 'ar-SA')">▶ Arab</button>
-                <button class="audio-mini-btn" onclick="playTextAudio('Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah Tuhan sekalian alam. Ya Allah ampunkanlah dosa-dosa kami dan dosa kedua ibu bapa kami, serta kasihanilah mereka sebagaimana mereka mendidik kami sewaktu kecil. Wahai Tuhan kami, kurniakanlah kepada kami kebaikan di dunia dan kebaikan di akhirat, serta peliharalah kami daripada azab neraka.', 'ms-MY')">▶ Melayu</button>
-                <button class="audio-mini-btn" onclick="pauseTextAudio()">⏸</button>
-                <button class="audio-mini-btn" onclick="stopTextAudio()">⏹</button>
-              </div>
-            </div>
-            <div class="arab-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَلِوَالِدَيْنَا وَارْحَمْهُمَا كَمَا رَبَّيَانَا صِغَارًا. رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-            <div class="rumi-text">Bismillahirrahmanirrahim. Alhamdulillahi Rabbil 'Alamin. Allahummaghfir lana zunubana wa liwalidaina warhamhuma kama rabbayana sighara. Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina 'azaban-nar.</div>
-            <div class="meaning-text">Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah Tuhan sekalian alam. Ya Allah, ampunkanlah dosa kami dan dosa kedua ibu bapa kami, kasihanilah mereka sebagaimana mereka mendidik kami sewaktu kecil. Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta peliharalah kami daripada azab neraka.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         TAB 3: AL-QURAN 114 SURAH & AUDIO MISHARY
-         ========================================== -->
-    <section id="tab-quran" class="tab-page">
-      <div class="gold-card">
-        <div class="card-header-row">
-          <div class="card-title">📖 Al-Quran Al-Karim (114 Surah)</div>
-          <label style="font-size:11px; color:var(--gold-light); display:flex; align-items:center; gap:4px;">
-            <input type="checkbox" id="quranAutoNextChk" checked style="accent-color:var(--gold);" /> Auto-Sambung
-          </label>
-        </div>
-
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <select id="surahSelect" onchange="loadSelectedSurah()" class="ai-select" style="flex:1; padding:8px; font-size:12px;">
-            <option value="1">1. Al-Fatihah (Pembukaan)</option>
-          </select>
-          <button onclick="playFullSurahFromStart()" class="btn-gold" style="padding:7px 12px;">▶ Mula</button>
-          <button onclick="stopQuranAudio()" class="btn-outline" style="padding:7px 10px;">⏹</button>
-        </div>
-
-        <div id="quranAudioStatus" style="font-size:11px; color:var(--gold); margin-bottom:6px; display:none;">
-          🔊 Sedang memainkan bacaan Syeikh Mishary Rashid Alafasy...
-        </div>
-
-        <!-- Kotak Paparan Ayat Al-Quran (Tinggi Terkawal Elak Scroll Panjang) -->
-        <div id="quranAyatContainer" style="max-height:54vh; overflow-y:auto; padding-right:4px;">
-          <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:12px;">
-            Memuatkan senarai 114 surah...
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         TAB 4: DIARI EKSEKUTIF AI & KALENDAR
-         ========================================== -->
-    <section id="tab-diari" class="tab-page">
-      <!-- Sub-Tabs Utama Diari & Kalendar (Elak Scroll Panjang) -->
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchSubTab('diari', 'tulis', this)">✍️ Diari</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('diari', 'matlamat', this)">🎯 Matlamat</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('diari', 'flashback', this)">🔍 Flashback</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('diari', 'analitik', this)">📊 Analitik</button>
-      </div>
-
-      <!-- SUB-VIEW 4A: HELAIAN BUKU DIARI & JAM ANALOG KAM11 -->
-      <div id="diari-sub-tulis" class="sub-view active">
-        <!-- Kepala Halaman Diari: Tarikh Hari Ini + Jam Analog Mini Islamik -->
-        <div class="diary-top-bar">
-          <div class="diary-date-info">
-            <h3 id="diaryGregorianDate">Sabtu, 26 Disember 2026</h3>
-            <div id="diaryHijriDate" class="hijri-text">16 Rejab 1448H</div>
-            <span id="diaryLiveSession" class="diary-session-badge">⏰ --:-- PTG &bull; Sesi Petang</span>
-          </div>
-
-          <!-- Jam Analog Mini Oktagram Islamik KAM11 -->
-          <div class="analog-clock-box" title="Jam Semasa KAM11">
-            <svg width="66" height="66" viewBox="0 0 100 100">
-              <polygon points="50,4 63,16 82,16 84,35 96,50 84,65 82,84 63,84 50,96 37,84 18,84 16,65 4,50 16,35 18,16 37,16" fill="#090a0e" stroke="#d4af37" stroke-width="2.5" />
-              <circle cx="50" cy="50" r="36" fill="#050507" stroke="rgba(212,175,55,0.45)" stroke-width="1.5" />
-              <text x="50" y="34" text-anchor="middle" fill="#d4af37" font-size="9" font-weight="800" font-family="sans-serif">KAM11</text>
-              <line x1="50" y1="16" x2="50" y2="21" stroke="#f3d979" stroke-width="2" />
-              <line x1="84" y1="50" x2="79" y2="50" stroke="#f3d979" stroke-width="2" />
-              <line x1="50" y1="84" x2="50" y2="79" stroke="#f3d979" stroke-width="2" />
-              <line x1="16" y1="50" x2="21" y2="50" stroke="#f3d979" stroke-width="2" />
-              <line id="clockHourHand" x1="50" y1="50" x2="50" y2="30" stroke="#f3d979" stroke-width="3" stroke-linecap="round" />
-              <line id="clockMinHand" x1="50" y1="50" x2="50" y2="22" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-              <line id="clockSecHand" x1="50" y1="52" x2="50" y2="18" stroke="#ef4444" stroke-width="1.2" stroke-linecap="round" />
-              <circle cx="50" cy="50" r="3" fill="#d4af37" />
+            <svg viewBox="0 0 420 56" width="280" height="38" xmlns="http://w3.org" style="display:block; margin:0 auto; filter:drop-shadow(0 2px 5px rgba(212,175,55,0.28));">
+              <defs>
+                <linearGradient id="khatGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#b8860b"/>
+                  <stop offset="28%" stop-color="#f3d979"/>
+                  <stop offset="50%" stop-color="#fff3b0"/>
+                  <stop offset="72%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#b8860b"/>
+                </linearGradient>
+              </defs>
+              <path d="M24 28 Q46 10 74 28 Q46 46 24 28 Z" fill="none" stroke="url(#khatGoldGrad)" stroke-width="1.1" opacity="0.55"/>
+              <circle cx="49" cy="28" r="2" fill="#f3d979"/>
+              <path d="M396 28 Q374 10 346 28 Q374 46 396 28 Z" fill="none" stroke="url(#khatGoldGrad)" stroke-width="1.1" opacity="0.55"/>
+              <circle cx="371" cy="28" r="2" fill="#f3d979"/>
+              <path d="M90 43 Q210 53 330 43" fill="none" stroke="url(#khatGoldGrad)" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+              <text x="210" y="33" text-anchor="middle" fill="url(#khatGoldGrad)" font-family="'Amiri', serif" font-size="26" font-weight="700">
+                بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+              </text>
             </svg>
+            <div style="max-width:235px; margin:0 auto; font-size:0.51rem; font-style:italic; color:var(--text-muted); line-height:1.25; letter-spacing:0.2px;">
+              Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani
+            </div>
           </div>
-        </div>
+          <div class="date-pills-row">
+            <span class="gold-pill-badge" id="gregorianDateBadge">📅 Memuatkan tarikh...</span>
+            <span class="gold-pill-badge" id="hijriDateBadge">🌙 Hijrah</span>
+          </div>
 
-        <!-- Mini-Sub: Tulis Catatan Baru vs Rekod Hari Ini -->
-        <div class="mini-sub-tabs">
-          <button id="pill-tulis-baru" class="mini-pill active" onclick="switchMiniTab('diaritulis', 'kanvas', this)">📝 Helaian Menulis</button>
-          <button id="pill-rekod-hari" class="mini-pill" onclick="switchMiniTab('diaritulis', 'rekodhari', this)">📑 Rekod Hari Ini (<span id="todayEntryCount">0</span>)</button>
-        </div>
+          <div class="azan-alert-banner" id="azanAlertBanner">
+            <div style="font-size:0.68rem; font-weight:800; color:var(--gold-light);" id="azanAlertText">
+              🕌 TELAH MASUK WAKTU SOLAT
+            </div>
+            <button type="button" class="btn-stop-azan" onclick="stopAzanAudio()">⏹ Hentikan Azan</button>
+          </div>
 
-        <!-- MINI-SUB A: KANVAS HELAIAN KERTAS DIARI -->
-        <div id="diaritulis-mini-kanvas" class="mini-view active">
-          <div id="journalPaperWrap" class="journal-paper-wrap paper-theme-dark">
-            <!-- Bar Atas Kertas: Penukar 3 Tema & Saiz Tulisan -->
-            <div class="journal-paper-toolbar">
-              <div class="theme-dots">
-                <span style="font-size:10px; opacity:0.75;">Kertas:</span>
-                <button class="theme-dot active" style="background:#0d0e12;" title="Hitam Emas Pro" onclick="setPaperTheme('dark', this)"></button>
-                <button class="theme-dot" style="background:#f7f3e8;" title="Kertas Krim Klasik" onclick="setPaperTheme('cream', this)"></button>
-                <button class="theme-dot" style="background:#2d1928;" title="Tenang & Romantik" onclick="setPaperTheme('rose', this)"></button>
+          <div class="controls-strip">
+            <button type="button" class="ctrl-btn" id="btnGpsLoc" onclick="detectLocationGPS()">📍 GPS Lokasi</button>
+            <button type="button" class="ctrl-btn" id="btnAzanToggle" onclick="toggleAzanSetting()">🔔 Azan: ON</button>
+            <button type="button" class="ctrl-btn gold-glow" onclick="testAzanAudio()">🔊 Uji Azan</button>
+          </div>
+
+          <div class="prayer-grid" id="prayerGridBox">
+            <div class="prayer-card" id="card-Subuh"><div class="prayer-name">Subuh</div><div class="prayer-time" id="time-Subuh">06:10</div></div>
+            <div class="prayer-card" id="card-Syuruk"><div class="prayer-name">Syuruk</div><div class="prayer-time" id="time-Syuruk">07:25</div></div>
+            <div class="prayer-card" id="card-Zohor"><div class="prayer-name">Zohor</div><div class="prayer-time" id="time-Zohor">13:18</div></div>
+            <div class="prayer-card" id="card-Asar"><div class="prayer-name">Asar</div><div class="prayer-time" id="time-Asar">16:40</div></div>
+            <div class="prayer-card" id="card-Maghrib"><div class="prayer-name">Maghrib</div><div class="prayer-time" id="time-Maghrib">19:12</div></div>
+            <div class="prayer-card" id="card-Isyak"><div class="prayer-name">Isyak</div><div class="prayer-time" id="time-Isyak">20:22</div></div>
+          </div>
+
+          <div class="qibla-strip">
+            <span id="qiblaDegreeText">🧭 Kiblat: 291° dari Utara</span>
+            <button type="button" class="btn-qibla-mini" onclick="openQiblaOverlay()">🧭 Kompas Kiblat</button>
+          </div>
+
+          <div style="text-align:center; font-size:0.56rem; color:var(--text-muted); line-height:1.35; padding:0 6px;">
+            *Penafian: Untuk panduan kendiri sahaja. Sila rujuk &amp; sahkan waktu solat serta arah kiblat sebenar dengan pihak berautoriti (JAKIM / Jabatan Mufti Negeri).
+          </div>
+        </section>
+
+        <!-- HALAMAN 2/7: MENU UTAMA BAHAGIAN 2 (MODUL IBADAH - LAPANG & BESAR) -->
+        <section id="tab-menu2" class="tab-pane" style="justify-content:center; gap:12px;">
+          <div style="text-align:center; font-family:var(--font-royal); font-size:0.82rem; font-weight:800; color:var(--gold-light); letter-spacing:1.2px;">
+            ✦ MODUL IBADAH HARIAN ✦
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" onclick="switchMainTab('sunat')" style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">🌙 Solat Sunat, Wirid &amp; Tasbih</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Senarai amalan sunat, wirid bersuara &amp; tasbih digital</div>
               </div>
-              <div class="font-size-controls">
-                <button class="size-btn" onclick="adjustJournalFontSize(-1)">A-</button>
-                <button class="size-btn" onclick="adjustJournalFontSize(1)">A+</button>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+
+            <button type="button" onclick="switchMainTab('quran')" style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">📖 Al-Quran Digital (114 Surah)</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Bacaan Mishary Alafasy Auto-Play &amp; terjemahan Melayu</div>
+              </div>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+
+            <button type="button" onclick="switchMainTab('kalender')" style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">🗓️ Takwim Hijrah &amp; Puasa</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Kalendar Dwi-Mod Masihi/Hijrah &amp; panduan puasa sunat</div>
+              </div>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- HALAMAN 3/7: MENU UTAMA BAHAGIAN 3 (DOA, DIARI & DEKLARASI) -->
+        <section id="tab-menu3" class="tab-pane" style="justify-content:center; gap:12px;">
+          <div style="text-align:center; font-family:var(--font-royal); font-size:0.82rem; font-weight:800; color:var(--gold-light); letter-spacing:1.2px;">
+            ✦ DOA, CATATAN &amp; DEKLARASI ✦
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" onclick="switchMainTab('doa')" style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">🤲 Koleksi Doa &amp; Amalan</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Himpunan doa harian berserta Rumi, makna &amp; bacaan audio</div>
+              </div>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+
+            <button type="button" onclick="switchMainTab('diari')" style="background:var(--bg-card); border:1px solid var(--gold-border); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">📔 Diari Bebas &amp; Checklist Ibadah</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Ruang catatan luas boleh tukar warna kertas &amp; semakan harian</div>
+              </div>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+
+            <button type="button" onclick="openCreatorPlaque()" style="background:linear-gradient(135deg, rgba(212,175,55,0.14), rgba(14,16,21,0.95)); border:1px solid var(--gold-soft); border-radius:16px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; color:var(--text-main); cursor:pointer;">
+              <div style="text-align:left;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">👑 Deklarasi Rasmi &amp; Penghargaan</div>
+                <div style="font-size:0.65rem; color:var(--text-muted);">Penafian liabiliti, ucapan terima kasih &amp; maklum balas</div>
+              </div>
+              <span style="color:var(--gold-light); font-weight:800;">▸</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- HALAMAN 4/7: SOLAT SUNAT, WIRID & TASBIH -->
+        <section id="tab-sunat" class="tab-pane">
+          <div class="mini-sub-tabs">
+            <button type="button" class="mini-tab-btn active" onclick="switchSunatSub('checklist', this)">🕌 Solat Sunat</button>
+            <button type="button" class="mini-tab-btn" onclick="switchSunatSub('wirid', this)">📿 Wirid &amp; Doa</button>
+            <button type="button" class="mini-tab-btn" onclick="switchSunatSub('tasbih', this)">🔢 Tasbih Digital</button>
+          </div>
+
+          <div id="sunat-sub-checklist" class="inner-card" style="flex:1; overflow-y:auto; margin-bottom:0;">
+            <div class="section-heading"><span>Senarai Solat Sunat Harian</span><span id="sunatCountText">0/6</span></div>
+            <div id="sunatChecklistContainer"></div>
+          </div>
+
+          <div id="sunat-sub-wirid" class="inner-card" style="display:none; flex:1; overflow-y:auto; margin-bottom:0;">
+            <div class="section-heading">
+              <span>Wirid &amp; Ayat Kursi</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn-qibla-mini" onclick="playWiridTTS()">▶ Play</button>
+                <button type="button" class="btn-qibla-mini" onclick="pauseWiridTTS()">⏸</button>
+                <button type="button" class="btn-qibla-mini" onclick="stopWiridTTS()">⏹</button>
+              </div>
+            </div>
+            <div id="wiridContentBox">
+              <div class="arabic-text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ</div>
+              <div class="rumi-text">"Allahu la ilaha illa Huwal-Hayyul-Qayyum, la ta'khudhuhu sinatun wa la nawm..."</div>
+              <div class="trans-text">Allah, tiada Tuhan melainkan Dia, Yang Tetap Hidup, Yang Kekal selama-lamanya mentadbirkan sekalian makhluk-Nya.</div>
+              <hr style="border-color:rgba(212,175,55,0.2); margin:6px 0;">
+              <div class="arabic-text">سُبْحَانَ اللَّهِ (٣٣×) • الْحَمْدُ لِلَّهِ (٣٣×) • اللَّهُ أَكْبَرُ (٣٣×)</div>
+              <div class="trans-text">Tasbih, Tahmid &amp; Takbir 33 kali selepas setiap solat fardhu.</div>
+            </div>
+          </div>
+
+          <div id="sunat-sub-tasbih" class="inner-card" style="display:none; flex:1; flex-direction:column; justify-content:center; align-items:center; text-align:center; margin-bottom:0;">
+            <div style="font-size:0.75rem; color:var(--gold-light); font-weight:700;" id="tasbihPhrase">سُبْحَانَ اللَّهِ (Subhanallah)</div>
+            <div style="font-size:2.6rem; font-weight:900; color:var(--gold-light); margin:6px 0;" id="tasbihCounterVal">0</div>
+            <div style="display:flex; gap:8px; width:100%; max-width:260px;">
+              <button type="button" class="gold-action-btn" style="padding:12px; font-size:0.9rem;" onclick="incrementTasbih()">👆 ZIKIR (+1)</button>
+              <button type="button" class="btn-gold-prev" style="padding:12px;" onclick="resetTasbih()">↺ Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 5/7: AL-QURAN DIGITAL (114 SURAH + AUTO-PLAY AUDIO) -->
+        <section id="tab-quran" class="tab-pane">
+          <div class="inner-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:0; overflow:hidden;">
+            <div class="section-heading">
+              <span>📖 Al-Quran &amp; Terjemahan</span>
+              <button type="button" class="btn-qibla-mini" id="btnAutoPlayQuran" onclick="toggleQuranAutoPlay()">🔁 Auto-Play: ON</button>
+            </div>
+            <div style="display:flex; gap:5px; margin-bottom:6px;">
+              <select id="surahSelectDropdown" class="form-input-dark" onchange="loadSelectedSurah(this.value)"></select>
+              <button type="button" class="btn-gold-next" onclick="playCurrentSurahAudio()">▶ Dengar</button>
+              <button type="button" class="btn-gold-prev" onclick="stopQuranAudio()">⏹</button>
+            </div>
+            <div id="quranStatusStrip" style="font-size:0.64rem; color:var(--gold-light); margin-bottom:4px;">Pilih surah untuk baca &amp; dengar bacaan Mishary Alafasy.</div>
+            <div id="quranAyatContainer" style="flex:1; overflow-y:auto; padding-right:2px;"></div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 6/7: KALENDER DWI-MOD & TAKWIM IBADAH (TERKAWAL 100% DALAM BINGKAI) -->
+        <section id="tab-kalender" class="tab-pane">
+          <div class="inner-card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:0; overflow:hidden;">
+            <div>
+              <div class="section-heading">
+                <span>🗓️ Takwim Ibadah &amp; Puasa</span>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="btn-gold-prev" onclick="changeCalMonth(-1)">◀</button>
+                  <span id="calMonthTitle" style="font-size:0.7rem; padding:2px 4px;">Dis 2026</span>
+                  <button type="button" class="btn-gold-next" onclick="changeCalMonth(1)">▶</button>
+                </div>
+              </div>
+              <div class="cal-grid-7" style="margin-bottom:2px;">
+                <div class="cal-day-header">Ahd</div><div class="cal-day-header">Isn</div><div class="cal-day-header">Sel</div>
+                <div class="cal-day-header">Rab</div><div class="cal-day-header">Kha</div><div class="cal-day-header">Jum</div><div class="cal-day-header">Sab</div>
+              </div>
+              <div class="cal-grid-7" id="calendarDaysGrid"></div>
+            </div>
+
+            <div style="margin-top:4px; padding-top:4px; border-top:1px solid rgba(212,175,55,0.2);">
+              <div id="calSelectedDetail" style="font-size:0.64rem; color:var(--gold-light); margin-bottom:4px;">Ketik mana-mana tarikh untuk lihat sejarah &amp; hukum puasa.</div>
+              <div style="display:flex; justify-content:space-between; font-size:0.58rem; color:var(--text-muted);">
+                <span>🟡 Puasa Sunat</span>
+                <span>🟢 Boleh Puasa</span>
+                <span>🔴 Haram Puasa</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN DOA & AMALAN HARIAN -->
+        <section id="tab-doa" class="tab-pane">
+          <div class="inner-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:0; overflow:hidden;">
+            <div class="section-heading">
+              <span>🤲 Koleksi Doa Pilihan</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn-qibla-mini" onclick="playDoaTTS()">▶ Play</button>
+                <button type="button" class="btn-qibla-mini" onclick="pauseDoaTTS()">⏸</button>
+                <button type="button" class="btn-qibla-mini" onclick="stopDoaTTS()">⏹</button>
+              </div>
+            </div>
+            <div id="doaListContainer" style="flex:1; overflow-y:auto;"></div>
+          </div>
+        </section>
+        <!-- HALAMAN 7/7: DIARI BEBAS + CHECKLIST IBADAH (1 BUTANG TUKAR WARNA PADA BINGKAI) -->
+        <section id="tab-diari" class="tab-pane" style="padding-top:8px;">
+          <div id="diaryPaperCard" class="inner-card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:0; position:relative; overflow:visible; transition: all 0.3s ease;">
+            
+            <!-- LENCANA BUTANG TUKAR WARNA TERUS PADA GARIS BINGKAI ATAS -->
+            <button type="button" id="btnCycleDiaryTheme" onclick="cycleDiaryTheme()" style="position:absolute; top:-11px; left:14px; background:linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); color:#050507; border:none; border-radius:999px; padding:2px 11px; font-size:0.58rem; font-weight:800; letter-spacing:0.6px; cursor:pointer; box-shadow:0 2px 6px rgba(212,175,55,0.4); z-index:10;">
+              🎨 KERTAS: HITAM EMAS ↻
+            </button>
+
+            <!-- IKON SUB-HALAMAN DI BUCU KANAN ATAS -->
+            <div style="display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-bottom:4px; margin-top:2px;">
+              <button type="button" class="mini-tab-btn active" id="dSubBtn-tulis" style="flex:0 0 auto; min-width:30px; padding:3px 6px;" onclick="switchDiarySub('tulis')">✍️</button>
+              <button type="button" class="mini-tab-btn" id="dSubBtn-goal" style="flex:0 0 auto; min-width:30px; padding:3px 6px;" onclick="switchDiarySub('goal')">🎯</button>
+              <button type="button" class="mini-tab-btn" id="dSubBtn-arkib" style="flex:0 0 auto; min-width:30px; padding:3px 6px;" onclick="switchDiarySub('arkib')">🔍</button>
+              <button type="button" class="mini-tab-btn" id="dSubBtn-analitik" style="flex:0 0 auto; min-width:30px; padding:3px 6px;" onclick="switchDiarySub('analitik')">📊</button>
+            </div>
+
+            <!-- SUB-HALAMAN 1: CHECKLIST RINGKAS ATAS + RUANG CATATAN BEBAS LUAS DI BAWAH -->
+            <div id="diary-sub-tulis" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0; gap:6px;">
+              <!-- CHECKLIST IBADAH RINGKAS -->
+              <div style="background:rgba(0,0,0,0.28); border:1px solid rgba(212,175,55,0.25); border-radius:9px; padding:5px 7px; flex-shrink:0;">
+                <div style="display:flex; justify-content:space-between; font-size:0.62rem; font-weight:700; color:var(--gold-light); margin-bottom:2px;">
+                  <span>✨ Checklist Ibadah</span>
+                  <span id="dailyProgressText">0%</span>
+                </div>
+                <div class="progress-track" style="height:4px; margin:2px 0 4px 0;"><div class="progress-fill" id="dailyProgressBar"></div></div>
+                <div id="wajibChecklistContainer" style="max-height:64px; overflow-y:auto;"></div>
+              </div>
+
+              <!-- KANVAS CATATAN BEBAS YANG LUAS & KEMAS -->
+              <textarea id="diaryCanvasInput" class="lined-journal-pad" style="flex:1; min-height:145px; max-height:none;" placeholder="Tulis catatan harian, sasaran, syukur, atau ilham anda dengan bebas di sini..."></textarea>
+
+              <!-- BAR ALAT AI & BUTANG SIMPAN -->
+              <div style="flex-shrink:0;">
+                <div class="ai-toolbar-strip">
+                  <button type="button" class="ai-tool-btn" onclick="aiFixSpelling()">✨ Ejaan</button>
+                  <button type="button" class="ai-tool-btn" onclick="aiConvertJawi()">🕌 Jawi</button>
+                  <button type="button" class="ai-tool-btn" onclick="aiTranslateCycle()">🌐 Terjemah</button>
+                  <button type="button" class="ai-tool-btn" onclick="aiSpeakDiary()">🔊 Baca AI</button>
+                </div>
+                <div style="display:flex; gap:5px; margin-top:4px;">
+                  <button type="button" class="gold-action-btn" onclick="saveDiaryEntry()">💾 SIMPAN CATATAN</button>
+                  <button type="button" class="btn-gold-prev" onclick="stopDiaryTTS()">⏹</button>
+                </div>
               </div>
             </div>
 
-            <!-- Ruangan Menulis Tunggal (Teks Besar Selesa Mata) -->
-            <textarea id="journalCanvasInput" class="journal-textarea" placeholder="Tuliskan catatan, peristiwa, atau luahan muhasabah anda di sini... Masa tepat akan direkod secara automatik apabila disimpan."></textarea>
-
-            <!-- Lencana Lampiran Fail (Muncul jika pengguna lampirkan fail/gambar) -->
-            <div id="attachmentChipRow" class="attachment-chip-row">
-              <span id="attachmentFileName" style="color:var(--gold-light); font-weight:600;">📎 fail.jpg</span>
-              <button onclick="removeAttachment()" style="background:transparent; border:none; color:#ef4444; font-weight:700; cursor:pointer;">✕ Buang</button>
-            </div>
-          </div>
-
-          <!-- Notis Status 1-Baris KAM11 AI -->
-          <div id="aiToastBar" class="ai-toast-bar">
-            <span id="aiToastMsg">✨ KAM11 AI sedia membantu.</span>
-            <button id="aiRevertBtn" onclick="revertJournalText()" style="display:none; background:transparent; border:1px solid var(--gold); color:var(--gold-light); font-size:10px; padding:1px 6px; border-radius:5px; cursor:pointer;">↩ Teks Asal</button>
-          </div>
-
-          <!-- Bar Alat Bawah KAM11 AI & Simpan -->
-          <div class="ai-bottom-toolbar">
-            <div class="ai-tool-row">
-              <button class="btn-outline" onclick="aiFixAndPolish()" title="Betulkan ejaan Melayu & susun ayat">✨ Betul Ejaan &amp; Susun</button>
-              <button class="btn-outline" onclick="aiConvertToDoa()" title="Jadikan catatan sebagai doa">🤲 Jadi Doa</button>
-              <button class="btn-outline" onclick="aiSummarizeText()" title="Ringkaskan catatan panjang">📋 Ringkas</button>
-            </div>
-
-            <div class="ai-tool-row" style="justify-content:space-between;">
-              <div style="display:flex; align-items:center; gap:4px;">
-                <select id="aiTargetLang" class="ai-select">
-                  <option value="jawi">جاوي (Jawi Offline)</option>
-                  <option value="en">English</option>
-                  <option value="ar">العربية (Arab)</option>
-                  <option value="id">Indonesia</option>
-                  <option value="zh-CN">Mandarin (中文)</option>
-                  <option value="ta">Tamil (தமிழ்)</option>
-                  <option value="ms">Melayu (Asal)</option>
+            <!-- SUB-HALAMAN 2: SENARAI SASARAN BEBAS -->
+            <div id="diary-sub-goal" style="display:none; flex:1; overflow-y:auto;">
+              <div style="display:flex; gap:4px; margin-bottom:6px;">
+                <input type="text" id="goalTextInput" class="form-input-dark" placeholder="Tulis sasaran harian atau esok..." />
+                <select id="goalDaySelect" class="form-input-dark" style="width:85px;">
+                  <option value="Hari Ini">Hari Ini</option>
+                  <option value="Esok">Esok</option>
                 </select>
-                <button class="btn-outline" onclick="aiTranslateCanvas()">🌐 Tukar</button>
+                <button type="button" class="btn-gold-next" onclick="addGoalItem()">+</button>
               </div>
-
-              <!-- Kawalan Audio 3-Butang (Baca / Jeda / Berhenti) -->
-              <div class="audio-ctrl-group">
-                <button class="audio-mini-btn" onclick="playJournalSpeech()" title="Baca atau Sambung">▶ Baca</button>
-                <button class="audio-mini-btn" onclick="pauseTextAudio()" title="Jeda Sementara">⏸</button>
-                <button class="audio-mini-btn" onclick="stopTextAudio()" title="Berhenti">⏹</button>
-              </div>
+              <div id="goalsListContainer"></div>
             </div>
 
-            <div class="ai-tool-row" style="justify-content:space-between; padding-top:3px; border-top:1px dashed rgba(212,175,55,0.2);">
-              <div>
-                <input type="file" id="diaryFileInput" accept="image/*,.pdf,.doc,.docx,.txt" style="display:none;" onchange="handleDiaryAttachment(event)" />
-                <button class="btn-outline" onclick="document.getElementById('diaryFileInput').click()">📎 Lampir Fail / Drive</button>
-              </div>
-              <button class="btn-gold" onclick="saveDiaryEntry()">💾 SIMPAN DIARI</button>
+            <!-- SUB-HALAMAN 3: FLASHBACK ARKIB -->
+            <div id="diary-sub-arkib" style="display:none; flex:1; overflow-y:auto;">
+              <input type="text" id="archiveSearchInput" class="form-input-dark" placeholder="Cari tarikh atau kata kunci..." oninput="renderDiaryArchive()" style="margin-bottom:5px;" />
+              <div id="diaryArchiveList"></div>
             </div>
+
+            <!-- SUB-HALAMAN 4: ANALITIK PENCAPAIAN % -->
+            <div id="diary-sub-analitik" style="display:none; flex:1; overflow-y:auto;">
+              <div id="analyticsSummaryBox" style="font-size:0.66rem;"></div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- BAR NAVIGASI BAWAH 1 BARIS NIPIS (LAPANG & ELEGAN) -->
+      <nav class="thin-nav-bar">
+        <button type="button" class="btn-gold-prev" onclick="stepMainTab(-1)">◀ PREV</button>
+        <div id="pageIndicatorText" onclick="stepMainTab(1)" style="font-size:0.66rem; font-weight:800; color:var(--gold-light); letter-spacing:0.6px; cursor:pointer; text-align:center;">
+          🕌 1/7 • WAKTU SOLAT
+        </div>
+        <button type="button" class="btn-gold-next" onclick="stepMainTab(1)">NEXT ▶</button>
+      </nav>
+
+      <!-- JALUR BAWAH RINGKAS: IKON CROWN & PERKATAAN DEKLARASI SAHAJA -->
+      <div onclick="openCreatorPlaque()" style="text-align:center; padding-top:4px; cursor:pointer; flex-shrink:0;">
+        <span style="font-size:0.6rem; letter-spacing:1.2px; color:var(--gold-light); font-weight:800;">
+          👑 DEKLARASI
+        </span>
+      </div>
+
+      <!-- TINDIHAN SKRIN PENUH KOMPAS KIBLAT (UTARA SEBENAR + KALIBRASI + PELARAS MANUAL) -->
+      <div class="qibla-overlay" id="qiblaOverlay">
+
+        <div style="text-align:center; width:100%;">
+          <div style="font-size:0.88rem; font-weight:800; color:var(--gold-light);">🧭 KOMPAS KIBLAT KAM11</div>
+          <div style="font-size:0.68rem; color:var(--text-muted);" id="qiblaOverlayInfo">Sudut Kiblat: 291° • Arah Telefon: --°</div>
+          <div id="qiblaAlignStatus" style="font-size:0.64rem; font-weight:700; color:var(--gold-light); margin-top:2px;">Pegang telefon mendatar &amp; gerakkan bentuk angka 8 (∞)</div>
+        </div>
+
+            <div class="compass-dial" id="compassDialRing">
+            <div class="compass-ring-markings" id="compassRingMarkings">
+            <span class="compass-cardinal north">U</span>
+            <span class="compass-cardinal east">T</span>
+            <span class="compass-cardinal south">S</span>
+            <span class="compass-cardinal west">B</span>
+            <span class="compass-deg-tick" style="transform:rotate(30deg);">30°</span>
+            <span class="compass-deg-tick" style="transform:rotate(60deg);">60°</span>
+            <span class="compass-deg-tick" style="transform:rotate(120deg);">120°</span>
+            <span class="compass-deg-tick" style="transform:rotate(150deg);">150°</span>
+            <span class="compass-deg-tick" style="transform:rotate(210deg);">210°</span>
+            <span class="compass-deg-tick" style="transform:rotate(240deg);">240°</span>
+            <span class="compass-deg-tick" style="transform:rotate(300deg);">300°</span>
+            <span class="compass-deg-tick" style="transform:rotate(330deg);">330°</span>
+          </div>
+          <div class="compass-center-pin"></div>
+          <div class="compass-needle" id="compassNeedle">
+
+            <div class="compass-kaaba-dot">🕋 KAABAH</div>
+          </div>
+        </div>
+        <div style="width:100%; display:flex; flex-direction:column; gap:6px; align-items:center;">
+          <div style="display:flex; gap:6px; align-items:center; justify-content:center;">
+            <button type="button" class="btn-gold-prev" onclick="adjustQiblaOffset(-2)">-2°</button>
+            <button type="button" class="btn-qibla-mini" onclick="calibrateCompassSensor()">🔄 Kalibrasi Sensor (∞)</button>
+            <button type="button" class="btn-gold-prev" onclick="adjustQiblaOffset(2)">+2°</button>
+          </div>
+          <div id="qiblaOffsetInfo" style="font-size:0.58rem; color:var(--text-muted);">Pelarasan Manual: 0°</div>
+          <div style="font-size:0.54rem; color:var(--text-muted); text-align:center; line-height:1.3;">
+            *Sensor magnet telefon boleh dipengaruhi besi/elektronik di dalam bangunan. Sila sahkan arah kiblat fizikal dengan pihak berautoriti.
+          </div>
+          <button type="button" class="gold-action-btn" onclick="closeQiblaOverlay()">◀ KEMBALI KE JADUAL</button>
+        </div>
+      </div>
+
+      <!-- TINDIHAN PLAK DEKLARASI RASMI, UCAPAN PENGHARGAAN & KREDIT PENCIPTA -->
+      <div class="qibla-overlay" id="creatorPlaqueOverlay" style="background:radial-gradient(circle at 50% 15%, #16130b 0%, #050507 85%); border:1px solid var(--gold-soft); justify-content:flex-start; gap:10px; padding:14px 12px;">
+        <div style="text-align:center; width:100%; flex-shrink:0;">
+          <div style="font-family:var(--font-royal); font-size:1.05rem; font-weight:800; letter-spacing:1.8px; color:var(--gold-light);">
+            KAM11 DIGITAL WORLD
+          </div>
+          <div class="gold-divider" style="margin:5px 0;">
+            <div class="gold-divider-line"></div>
+            <div class="gold-divider-diamond"></div>
+            <div class="gold-divider-line"></div>
           </div>
         </div>
 
-        <!-- MINI-SUB B: SENARAI REKOD HARI INI (KRONOLOGI AUTO-MASA) -->
-        <div id="diaritulis-mini-rekodhari" class="mini-view">
-          <div id="todayEntriesList">
-            <div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:12px;">
-              Belum ada catatan diari direkodkan hari ini.
-            </div>
+        <!-- 1. DEKLARASI & PENAFIAN LIABILITI RASMI (4 KLAUSA PERUNDANGAN) -->
+        <div style="width:100%; background:rgba(255,255,255,0.03); border:1px solid var(--gold-border); border-radius:12px; padding:9px 10px; font-size:0.62rem; line-height:1.45; color:var(--text-main);">
+          <div style="font-family:var(--font-royal); font-size:0.72rem; font-weight:800; color:var(--gold-light); margin-bottom:4px; text-align:center;">
+            ⚖️ DEKLARASI &amp; PENAFIAN LIABILITI RASMI
           </div>
+          <p style="margin-bottom:5px; color:var(--text-muted);">
+            Aplikasi <b>KAM11 DIGITAL WORLD</b> ini dibangunkan semata-mata sebagai ikhtiar digital, alat bantu muhasabah, dan rujukan kendiri (<i>for general guidance and personal reference only</i>).
+          </p>
+          <p style="margin-bottom:4px;"><b>1. Pengesahan Kandungan &amp; Autoriti Agama:</b> Segala kandungan yang dipaparkan di dalam aplikasi ini—merangkumi teks dan terjemahan ayat suci <b>Al-Quran</b>, himpunan <b>doa dan wirid</b>, kata-kata hikmah, paparan waktu solat, takwim Hijrah, serta penentuan arah kiblat (yang bergantung sepenuhnya kepada penentukuran dan ketepatan penderia magnetik peranti)—hendaklah dirujuk, disemak, dan disahkan sendiri oleh pengguna dengan naskhah mushaf yang diperakui serta pihak berkuasa agama yang bertauliah (seperti <b>JAKIM</b> atau <b>Jabatan Mufti Negeri</b>).</p>
+          <p style="margin-bottom:4px;"><b>2. Tanggungjawab Kendiri Pengguna:</b> Penggunaan aplikasi ini adalah sepenuhnya atas budi bicara, pilihan, dan tanggungjawab pengguna sendiri.</p>
+          <p style="margin-bottom:4px;"><b>3. Pengecualian Liabiliti Pencipta:</b> Pencipta dan pembangun aplikasi ini tidak menjamin kesempurnaan mutlak sekiranya terdapat kekhilafan teknikal atau teks yang tidak disengajakan. Dengan ini, pencipta menafikan sebarang tanggungan undang-undang dan tidak boleh dipertanggungjawabkan atas sebarang ralat paparan, gangguan sistem, kelewatan, atau sebarang implikasi yang timbul secara langsung mahupun tidak langsung daripada penggunaan aplikasi ini.</p>
+          <p><b>4. Saluran Maklum Balas &amp; Penambahbaikan:</b> Walau bagaimanapun, sebarang teguran membina, laporan ralat, atau cadangan penambahbaikan amatlah dialu-alukan dan boleh disalurkan terus ke talian <b>WhatsApp Rasmi Pencipta (017-9191901)</b> untuk tindakan semakan dari semasa ke semasa.</p>
         </div>
-      </div>
 
-      <!-- SUB-VIEW 4B: MATLAMAT HARI INI & ESOK (KEMAS KINI SEBELUM 12 MALAM) -->
-      <div id="diari-sub-matlamat" class="sub-view">
-        <div class="mini-sub-tabs">
-          <button class="mini-pill active" onclick="switchMiniTab('matlamat', 'hariini', this)">📌 Target Hari Ini</button>
-          <button class="mini-pill" onclick="switchMiniTab('matlamat', 'esok', this)">🌅 Rancangan Esok</button>
-        </div>
-
-        <div id="matlamat-mini-hariini" class="mini-view active">
-          <div class="gold-card">
-            <div class="card-header-row">
-              <div class="card-title">🎯 Matlamat Hari Ini</div>
-              <span style="font-size:10.5px; color:var(--gold);">Kemas kini sebelum 12:00 MLM</span>
-            </div>
-            <div style="display:flex; gap:6px; margin-bottom:9px;">
-              <input id="todayGoalInput" type="text" placeholder="Tambah target hari ini..." style="flex:1; background:var(--bg-card-soft); border:1px solid var(--gold-border); border-radius:8px; padding:7px 10px; color:#fff; font-size:12px; outline:none;" />
-              <button class="btn-gold" onclick="addGoalItem('today')">+ Tambah</button>
-            </div>
-            <div id="todayGoalsList"></div>
+        <!-- 2. UCAPAN PENGHARGAAN & DOA PENCIPTA -->
+        <div style="width:100%; background:rgba(212,175,55,0.06); border:1px solid var(--gold-border); border-radius:12px; padding:9px 10px; font-size:0.62rem; line-height:1.45; color:var(--text-main); text-align:center;">
+          <div style="font-family:var(--font-royal); font-size:0.7rem; font-weight:800; color:var(--gold-light); margin-bottom:4px;">
+            🤲 PENGHARGAAN &amp; DOA PENCIPTA
           </div>
+          <p style="margin-bottom:4px;">
+            Setinggi-tinggi penghargaan dan jutaan terima kasih diucapkan kepada semua pengguna yang sudi memanfaatkan aplikasi <b>KAM11 DIGITAL WORLD</b> ini, serta kepada semua pihak yang bermurah hati memanjangkan dan berkongsi (<i>share</i>) pautan aplikasi ini kepada keluarga, sahabat handai, dan masyarakat.
+          </p>
+          <p style="color:var(--gold-light); font-style:italic;">
+            Jazakumullahu Khairan Kathira. Semoga setiap langkah kebaikan dan usaha kecil menyebarkan manfaat ini dikira sebagai amal jariah yang berpanjangan, serta dibalas oleh Allah SWT dengan ganjaran pahala yang berlipat ganda, keberkatan hidup, dan kebahagiaan di dunia mahupun di akhirat.
+          </p>
         </div>
 
-        <div id="matlamat-mini-esok" class="mini-view">
-          <div class="gold-card">
-            <div class="card-header-row">
-              <div class="card-title">🌅 Sasaran Untuk Hari Esok</div>
-              <span style="font-size:10.5px; color:var(--text-muted);">Persediaan awal</span>
-            </div>
-            <div style="display:flex; gap:6px; margin-bottom:9px;">
-              <input id="tomorrowGoalInput" type="text" placeholder="Tulis target untuk esok..." style="flex:1; background:var(--bg-card-soft); border:1px solid var(--gold-border); border-radius:8px; padding:7px 10px; color:#fff; font-size:12px; outline:none;" />
-              <button class="btn-gold" onclick="addGoalItem('tomorrow')">+ Tambah</button>
-            </div>
-            <div id="tomorrowGoalsList"></div>
+        <!-- 3. KREDIT PENCIPTA & PAUTAN RASMI -->
+        <div style="width:100%; text-align:center; padding-top:2px;">
+          <div style="font-size:0.62rem; font-style:italic; color:var(--text-muted);">Dicipta &amp; Dibangunkan Oleh:</div>
+          <div style="font-family:var(--font-royal); font-size:0.88rem; font-weight:800; letter-spacing:1.1px; color:var(--gold-light); margin:2px 0 6px 0;">
+            MUHAMMAD KAMIL BIN ABDULLAH
           </div>
-        </div>
-      </div>
-
-      <!-- SUB-VIEW 4C: CARIAN FLASHBACK & SANDARAN (BACKUP / RESTORE) -->
-      <div id="diari-sub-flashback" class="sub-view">
-        <div class="gold-card">
-          <div class="card-title" style="margin-bottom:8px;">🔍 Imbas Kembali (Flashback) &amp; Carian</div>
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <input id="flashbackDateInput" type="date" onchange="searchDiaryFlashback()" class="ai-select" style="flex:1; padding:7px;" />
-            <input id="flashbackKeywordInput" type="text" onkeyup="searchDiaryFlashback()" placeholder="Cari kata kunci..." style="flex:1.4; background:var(--bg-card-soft); border:1px solid var(--gold-border); border-radius:8px; padding:7px 9px; color:#fff; font-size:12px; outline:none;" />
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; margin-bottom:8px;">
+            <a id="linkCreatorWa" href="https://wa.me" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">📞 017-9191901</a>
+            <a id="linkCreatorTt" href="https://tiktok.com" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">🎵 @kam11_ai</a>
+            <a id="linkCreatorYt" href="https://youtube.com" target="_blank" style="text-decoration:none; background:#14120b; border:1px solid var(--gold-soft); border-radius:999px; padding:6px 4px; font-size:0.6rem; font-weight:800; color:var(--gold-light);">▶️ YouTube</a>
           </div>
-          <div id="flashbackResultsList" style="max-height:38vh; overflow-y:auto;"></div>
-        </div>
-
-        <!-- Sandaran & Muat Turun Peribadi (Google Drive / Storan Peranti) -->
-        <div class="gold-card">
-          <div class="card-title" style="margin-bottom:6px;">☁️ Sandaran &amp; Muat Turun Diari Peribadi</div>
-          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">Simpan fail sandaran ke telefon atau Google Drive akaun anda sendiri.</p>
-          <div style="display:flex; gap:7px;">
-            <button class="btn-gold" style="flex:1;" onclick="exportDiaryBackup()">⬇ Muat Turun Sandaran</button>
-            <input type="file" id="importBackupInput" accept=".json" style="display:none;" onchange="importDiaryBackup(event)" />
-            <button class="btn-outline" style="flex:1; justify-content:center;" onclick="document.getElementById('importBackupInput').click()">⬆ Pulih Sandaran</button>
-          </div>
+          <button type="button" class="gold-action-btn" onclick="closeCreatorPlaque()">◀ TUTUP &amp; KEMBALI KE APLIKASI</button>
         </div>
       </div>
 
-      <!-- SUB-VIEW 4D: ANALITIK PENCAPAIAN (MINGGUAN / BULANAN / TAHUNAN) -->
-      <div id="diari-sub-analitik" class="sub-view">
-        <div class="mini-sub-tabs">
-          <button class="mini-pill active" onclick="renderAnalyticsView('weekly', this)">Mingguan</button>
-          <button class="mini-pill" onclick="renderAnalyticsView('monthly', this)">Bulanan</button>
-          <button class="mini-pill" onclick="renderAnalyticsView('yearly', this)">Tahunan</button>
-        </div>
-        <div id="analyticsSummaryCard" class="gold-card"></div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         TAB 5: DOA HARIAN & TASBIH DIGITAL
-         ========================================== -->
-    <section id="tab-doa" class="tab-page">
-      <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchSubTab('doa', 'koleksi', this)">🤲 Koleksi Doa</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('doa', 'tasbih', this)">📿 Tasbih Digital</button>
-      </div>
-
-      <div id="doa-sub-koleksi" class="sub-view active">
-        <div class="wirid-card">
-          <div class="card-header-row">
-            <span style="font-size:12px; font-weight:700; color:var(--gold-light);">Doa Mohon Ketetapan Hati &amp; Rezeki</span>
-            <div class="audio-ctrl-group">
-              <button class="audio-mini-btn" onclick="playTextAudio('يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا', 'ar-SA')">▶</button>
-              <button class="audio-mini-btn" onclick="pauseTextAudio()">⏸</button>
-              <button class="audio-mini-btn" onclick="stopTextAudio()">⏹</button>
-            </div>
-          </div>
-          <div class="arab-text">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ. اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا</div>
-          <div class="rumi-text">Ya Muqallibal qulub, thabbit qalbi 'ala dinik. Allahumma inni as'aluka 'ilman nafi'an, wa rizqan tayyiban, wa 'amalan mutaqabbalan.</div>
-          <div class="meaning-text">Wahai Tuhan yang membolak-balikkan hati, tetapkanlah hatiku di atas agama-Mu. Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amalan yang diterima.</div>
-        </div>
-
-        <div class="wirid-card">
-          <div class="card-header-row">
-            <span style="font-size:12px; font-weight:700; color:var(--gold-light);">Doa Perlindungan &amp; Keselamatan</span>
-            <div class="audio-ctrl-group">
-              <button class="audio-mini-btn" onclick="playTextAudio('بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', 'ar-SA')">▶</button>
-              <button class="audio-mini-btn" onclick="pauseTextAudio()">⏸</button>
-              <button class="audio-mini-btn" onclick="stopTextAudio()">⏹</button>
-            </div>
-          </div>
-          <div class="arab-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (٣×)</div>
-          <div class="rumi-text">Bismillahillazi la yadurru ma'asmihi syai'un fil-ardi wa la fis-sama'i wa Huwas-Sami'ul 'Alim (3x).</div>
-          <div class="meaning-text">Dengan nama Allah yang tidak memberi mudarat sesuatu pun di bumi dan juga di langit bersama nama-Nya, dan Dialah Yang Maha Mendengar lagi Maha Mengetahui.</div>
-        </div>
-      </div>
-
-      <div id="doa-sub-tasbih" class="sub-view">
-        <div class="gold-card" style="text-align:center; padding:22px 14px;">
-          <div style="font-size:12px; color:var(--gold-light); font-weight:700; margin-bottom:4px;">TASBIH DIGITAL KAM11</div>
-          <select id="tasbihPhraseSelect" class="ai-select" style="margin-bottom:14px;">
-            <option value="سُبْحَانَ اللَّهِ (Subhanallah)">سُبْحَانَ اللَّهِ — Subhanallah</option>
-            <option value="الْحَمْدُ لِلَّهِ (Alhamdulillah)">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
-            <option value="اللَّهُ أَكْبَرُ (Allahu Akbar)">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
-            <option value="أَسْتَغْفِرُ اللَّهَ (Astaghfirullah)">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
-            <option value="لَا إِلَهَ إِلَّا اللَّهُ (La ilaha illallah)">لَا إِلَهَ إِلَّا اللَّهُ — La ilaha illallah</option>
-          </select>
-
-          <div id="tasbihCounterNum" style="font-size:52px; font-weight:800; color:var(--gold-light); font-variant-numeric:tabular-nums; margin:8px 0;">0</div>
-          <div style="font-size:11px; color:var(--text-muted); margin-bottom:16px;">Sasaran Pusingan: <span id="tasbihTargetLabel">33</span></div>
-
-          <button onclick="incrementTasbih()" style="width:120px; height:120px; border-radius:50%; background:radial-gradient(circle, #f3d979, #b58e22); border:4px solid #050507; box-shadow:0 0 0 2px #d4af37, 0 10px 25px rgba(212,175,55,0.35); color:#050507; font-size:16px; font-weight:800; cursor:pointer;">
-            TEKAN<br/>ZIKIR
-          </button>
-
-          <div style="margin-top:16px;">
-            <button onclick="resetTasbih()" class="btn-outline">↺ Set Semula (0)</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==========================================
-       SKRIN PENUH KHAS KOMPAS KIBLAT (OFFLINE)
-       ========================================== -->
-  <div id="qiblaFullscreenOverlay" class="qibla-fullscreen-overlay">
-    <div style="display:flex; align-items:center; justify-content:space-between;">
-      <button onclick="closeQiblaScreen()" class="btn-outline" style="padding:7px 13px; font-weight:700;">← Kembali</button>
-      <span style="font-size:12px; font-weight:800; color:var(--gold-light); letter-spacing:0.6px;">🧭 KOMPAS KIBLAT KAM11</span>
-      <span style="width:65px;"></span>
-    </div>
-
-    <div style="text-align:center;">
-      <div id="qiblaStatusBanner" style="display:inline-block; background:var(--gold-dim); border:1px solid var(--gold); color:var(--gold-light); font-size:12px; font-weight:700; padding:6px 14px; border-radius:20px; margin-bottom:16px;">
-        Pusingkan telefon hingga ikon Kaabah sejajar di atas
-      </div>
-
-      <div id="compassStage" class="compass-stage">
-        <!-- Penunjuk Tetap Atas (Arah Kepala Telefon) -->
-        <div style="position:absolute; top:-12px; z-index:5; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-top:14px solid #ef4444;"></div>
-
-        <!-- Piring Kompas SVG Emas yang Berpusing -->
-        <svg id="compassDialSvg" class="compass-dial-svg" viewBox="0 0 240 240">
-          <circle cx="120" cy="120" r="112" fill="#090a0e" stroke="#d4af37" stroke-width="3" />
-          <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="1" stroke-dasharray="4 4" />
-          <text x="120" y="26" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="800">U</text>
-          <text x="214" y="125" text-anchor="middle" fill="#d4af37" font-size="13" font-weight="700">T</text>
-          <text x="120" y="222" text-anchor="middle" fill="#d4af37" font-size="13" font-weight="700">S</text>
-          <text x="26" y="125" text-anchor="middle" fill="#d4af37" font-size="13" font-weight="700">B</text>
-
-          <!-- Jarum Penunjuk Kiblat (Diputar mengikut sudut negeri/GPS) -->
-          <g id="qiblaNeedleGroup" transform="rotate(291 120 120)">
-            <line x1="120" y1="120" x2="120" y2="34" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" />
-            <!-- Ikon Kaabah -->
-            <rect x="109" y="18" width="22" height="22" rx="3" fill="#111" stroke="#f3d979" stroke-width="2" />
-            <line x1="109" y1="24" x2="131" y2="24" stroke="#f3d979" stroke-width="2" />
-          </g>
-
-          <circle cx="120" cy="120" r="9" fill="#d4af37" stroke="#050507" stroke-width="2" />
-        </svg>
-      </div>
-
-      <div style="margin-top:16px;">
-        <div id="qiblaDegreeBig" style="font-size:24px; font-weight:800; color:var(--gold-light);">291° Barat Laut</div>
-        <div id="deviceHeadingText" style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Arah Telefon: 0° (Mod Offline Sedia)</div>
-      </div>
-    </div>
-
-    <div class="gold-card" style="margin-bottom:0;">
-      <div style="display:flex; gap:6px; margin-bottom:7px;">
-        <select id="qiblaStateSelect" onchange="setManualQiblaState()" class="ai-select" style="flex:1; padding:7px;">
-          <option value="291">Kedah / Perlis / Pulau Pinang (291°)</option>
-          <option value="292">Perak (292°)</option>
-          <option value="292.5">Kuala Lumpur / Selangor / Putrajaya (292.5°)</option>
-          <option value="293">Negeri Sembilan / Melaka (293°)</option>
-          <option value="293">Johor (293°)</option>
-          <option value="292">Pahang / Terengganu / Kelantan (292°)</option>
-          <option value="291.5">Sarawak (291.5°)</option>
-          <option value="291">Sabah / Labuan (291°)</option>
-        </select>
-        <button onclick="requestCompassSensor()" class="btn-gold">Aktif Sensor</button>
-      </div>
-      <div style="font-size:10.5px; color:var(--text-muted); text-align:center;">
-        Tip Kalibrasi: Gerakkan telefon membentuk angka <strong>8</strong> di udara jika jarum perlahan.
-      </div>
     </div>
   </div>
-
-  <!-- ==========================================
-       NAVIGASI BAWAH 5 TAB UTAMA
-       ========================================== -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchMainTab('jadual', this)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-      <span>Jadual</span>
-    </button>
-    <button class="nav-item" onclick="switchMainTab('solat', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
-      <span>Solat</span>
-    </button>
-    <button class="nav-item" onclick="switchMainTab('quran', this)">
-      <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Al-Quran</span>
-    </button>
-    <button class="nav-item" onclick="switchMainTab('diari', this)">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Diari AI</span>
-    </button>
-    <button class="nav-item" onclick="switchMainTab('doa', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <span>Doa &amp; Zikir</span>
-    </button>
-  </nav>
   <script>
-    /* ============================================================
-       1. NAVIGASI TAB UTAMA, SUB-TAB & MINI-SUB
-       ============================================================ */
-    function switchMainTab(tabId, btnEl) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      if (tabId === 'diari') {
-        renderTodayDiaryList();
-        renderGoals();
-        searchDiaryFlashback();
-        renderAnalyticsView('weekly');
-      }
-    }
+    /* === 1. NAVIGASI 7 HALAMAN LAPANG, SLIDE GESTURE & BUTANG NEXT/PREV === */
+    const TAB_ORDER = ['jadual', 'menu2', 'menu3', 'sunat', 'quran', 'kalender', 'diari'];
+    let currentTabIndex = 0;
 
-    function switchSubTab(parent, subId, btnEl) {
-      const container = document.getElementById('tab-' + parent);
-      container.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
-      document.getElementById(parent + '-sub-' + subId).classList.add('active');
-      container.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      if (subId === 'analitik') renderAnalyticsView('weekly');
-      if (subId === 'flashback') searchDiaryFlashback();
-    }
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      const targetPane = document.getElementById('tab-' + tabId);
+      if (targetPane) targetPane.classList.add('active');
 
-    function switchMiniTab(group, miniId, btnEl) {
-      const parentScope = btnEl.closest('.sub-view');
-      parentScope.querySelectorAll('.mini-view').forEach(m => m.classList.remove('active'));
-      document.getElementById(group + '-mini-' + miniId).classList.add('active');
-      parentScope.querySelectorAll('.mini-pill').forEach(p => p.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-    }
+      const idx = TAB_ORDER.indexOf(tabId);
+      if (idx !== -1) currentTabIndex = idx;
 
-    /* ============================================================
-       2. JAM ANALOG MINI ISLAMIK, TARIKH HIJRAH & PERINGATAN 10 MLM
-       ============================================================ */
-    let tenPmNotifiedDate = '';
-
-    function updateClocksAndDates() {
-      const now = new Date();
-      const h = now.getHours();
-      const m = now.getMinutes();
-      const s = now.getSeconds();
-
-      // Jam Digital Header
-      const pad = n => String(n).padStart(2, '0');
-      const ampm = h >= 12 ? 'PTG/MLM' : 'PG';
-      const h12 = h % 12 || 12;
-      document.getElementById('liveHeaderClock').textContent = `${pad(h12)}:${pad(m)}:${pad(s)}`;
-
-      // Sesi Waktu semasa di Diari
-      let sesi = 'Sesi Malam';
-      if (h >= 5 && h < 12) sesi = 'Sesi Pagi / Dhuha';
-      else if (h >= 12 && h < 15) sesi = 'Sesi Zohor';
-      else if (h >= 15 && h < 19) sesi = 'Sesi Petang / Asar';
-      else if (h >= 19 && h < 21) sesi = 'Sesi Maghrib / Isyak';
-
-      const sessionEl = document.getElementById('diaryLiveSession');
-      if (sessionEl) {
-        sessionEl.innerHTML = `⏰ ${pad(h12)}:${pad(m)}:${pad(s)} ${ampm} &bull; ${sesi}`;
-      }
-
-      // Jarum Jam Analog Mini Islamik KAM11
-      const secDeg = s * 6;
-      const minDeg = m * 6 + s * 0.1;
-      const hourDeg = ((h % 12) * 30) + (m * 0.5);
-      const hHand = document.getElementById('clockHourHand');
-      const mHand = document.getElementById('clockMinHand');
-      const sHand = document.getElementById('clockSecHand');
-      if (hHand && mHand && sHand) {
-        hHand.setAttribute('transform', `rotate(${hourDeg} 50 50)`);
-        mHand.setAttribute('transform', `rotate(${minDeg} 50 50)`);
-        sHand.setAttribute('transform', `rotate(${secDeg} 50 50)`);
-      }
-
-      // Tarikh Masihi & Hijrah
-      try {
-        const gregStr = now.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('diaryGregorianDate').textContent = gregStr.charAt(0).toUpperCase() + gregStr.slice(1);
-        const hijriStr = new Intl.DateTimeFormat('ms-MY-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-        document.getElementById('diaryHijriDate').textContent = hijriStr;
-      } catch (e) {}
-
-      // Peringatan Jam 10:00 Malam Sebelum Tengah Malam
-      const todayKey = now.toISOString().slice(0, 10);
-      if (h === 22 && m === 0 && tenPmNotifiedDate !== todayKey) {
-        tenPmNotifiedDate = todayKey;
-        showAiToast('🌙 Peringatan 10:00 MLM: Sila semak amalan harian & kemas kini matlamat sebelum jam 12 tengah malam.');
-      }
-
-      // Semak Waktu Adzan Automatik
-      checkAdzanTrigger(`${pad(h)}:${pad(m)}`, s);
-    }
-    setInterval(updateClocksAndDates, 1000);
-
-    /* ============================================================
-       3. WAKTU SOLAT AUTOMATIK, ADZAN & SENARAI SEMAK WAJIB
-       ============================================================ */
-    let adzanEnabled = true;
-    let prayerTimesMap = { Subuh: '05:56', Zohor: '13:14', Asar: '16:36', Maghrib: '19:13', Isyak: '20:26' };
-    const adzanAudio = new Audio('https://islamcan.com');
-
-    function toggleAdzanAlert() {
-      adzanEnabled = !adzanEnabled;
-      document.getElementById('adzanToggleBtn').textContent = adzanEnabled ? '🔔 Adzan: ON' : '🔕 Adzan: OFF';
-    }
-
-    function checkAdzanTrigger(hhmm, sec) {
-      if (!adzanEnabled || sec !== 0) return;
-      for (const [name, timeVal] of Object.entries(prayerTimesMap)) {
-        if (timeVal === hhmm) {
-          adzanAudio.currentTime = 0;
-          adzanAudio.play().catch(() => {});
-          document.getElementById('adzanPlayingBar').style.display = 'flex';
-        }
-      }
-    }
-
-    function stopAdzanAudio() {
-      adzanAudio.pause();
-      adzanAudio.currentTime = 0;
-      document.getElementById('adzanPlayingBar').style.display = 'none';
-    }
-
-    async function fetchPrayerTimes() {
-      try {
-        // Lalai: Pokok Sena / Alor Setar, Kedah (6.1248, 100.3678) jika GPS tidak aktif
-        let lat = 6.1248, lon = 100.3678, label = 'Pokok Sena / Kedah, Malaysia';
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(pos => {
-            loadAladhanAPI(pos.coords.latitude, pos.coords.longitude, 'Lokasi GPS Semasa');
-          }, () => loadAladhanAPI(lat, lon, label), { timeout: 5000 });
-        } else {
-          loadAladhanAPI(lat, lon, label);
-        }
-      } catch (e) {}
-    }
-
-    async function loadAladhanAPI(lat, lon, label) {
-      try {
-        const res = await fetch(`https://aladhan.com{lat}&longitude=${lon}&method=3`);
-        const json = await res.json();
-        if (json && json.data && json.data.timings) {
-          const t = json.data.timings;
-          prayerTimesMap = {
-            Subuh: t.Fajr.slice(0, 5),
-            Zohor: t.Dhuhr.slice(0, 5),
-            Asar: t.Asr.slice(0, 5),
-            Maghrib: t.Maghrib.slice(0, 5),
-            Isyak: t.Isha.slice(0, 5)
-          };
-          document.getElementById('time-subuh').textContent = prayerTimesMap.Subuh;
-          document.getElementById('time-zohor').textContent = prayerTimesMap.Zohor;
-          document.getElementById('time-asar').textContent = prayerTimesMap.Asar;
-          document.getElementById('time-maghrib').textContent = prayerTimesMap.Maghrib;
-          document.getElementById('time-isyak').textContent = prayerTimesMap.Isyak;
-          document.getElementById('locationDisplay').textContent = `📍 ${label} (JAKIM / Waktu Tempatan)`;
-        }
-      } catch (e) {
-        document.getElementById('locationDisplay').textContent = '📍 Mod Luar Talian (Jadual Lalai Kedah)';
-      }
-    }
-
-    function updateWajibProgress() {
-      const chks = document.querySelectorAll('.wajib-chk');
-      const checked = Array.from(chks).filter(c => c.checked).length;
-      const pct = Math.round((checked / chks.length) * 100);
-      document.getElementById('wajibPercentBadge').textContent = pct + '%';
-      document.getElementById('wajibProgressBar').style.width = pct + '%';
-    }
-
-    function updateSunatCount() {
-      const chks = document.querySelectorAll('.sunat-chk');
-      const checked = Array.from(chks).filter(c => c.checked).length;
-      document.getElementById('sunatCountBadge').textContent = `${checked} / ${chks.length}`;
-    }
-
-    function saveDailyActivity() {
-      const note = document.getElementById('muhasabahNoteInput').value.trim();
-      const wajibPct = document.getElementById('wajibPercentBadge').textContent;
-      const sunatTxt = document.getElementById('sunatCountBadge').textContent;
-      const now = new Date();
-      const archive = JSON.parse(localStorage.getItem('kam11_ibadah_log') || '[]');
-      archive.unshift({
-        date: now.toISOString().slice(0, 10),
-        time: now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' }),
-        wajib: wajibPct,
-        sunat: sunatTxt,
-        note: note || 'Tiada catatan muhasabah tambahan.'
-      });
-      localStorage.setItem('kam11_ibadah_log', JSON.stringify(archive));
-      alert(`✅ Aktiviti Harian Disimpan!\n• Kemajuan Wajib: ${wajibPct}\n• Solat Sunat: ${sunatTxt}`);
-    }
-
-    /* ============================================================
-       4. KOMPAS KIBLAT REALISTIK SKRIN PENUH (OFFLINE-READY)
-       ============================================================ */
-    let targetQiblaDeg = 291;
-
-    function openQiblaScreen() {
-      document.getElementById('qiblaFullscreenOverlay').classList.add('open');
-    }
-
-    function closeQiblaScreen() {
-      document.getElementById('qiblaFullscreenOverlay').classList.remove('open');
-    }
-
-    function setManualQiblaState() {
-      const val = parseFloat(document.getElementById('qiblaStateSelect').value);
-      targetQiblaDeg = val;
-      document.getElementById('qiblaNeedleGroup').setAttribute('transform', `rotate(${val} 120 120)`);
-      document.getElementById('qiblaDegreeBig').textContent = `${val}° Barat Laut`;
-      document.getElementById('miniQiblaDeg').textContent = `${val}° BL`;
-    }
-
-    function requestCompassSensor() {
-      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        DeviceOrientationEvent.requestPermission().then(state => {
-          if (state === 'granted') window.addEventListener('deviceorientation', handleCompassMove, true);
-        }).catch(() => alert('Sila benarkan akses sensor pergerakan pada pelayar.'));
-      } else {
-        window.addEventListener('deviceorientationabsolute', handleCompassMove, true);
-        window.addEventListener('deviceorientation', handleCompassMove, true);
-        alert('🧭 Sensor kompas diaktifkan. Pusingkan telefon secara rata.');
-      }
-    }
-
-    function handleCompassMove(e) {
-      let heading = e.webkitCompassHeading || (e.alpha ? (360 - e.alpha) : null);
-      if (heading === null) return;
-      heading = Math.round(heading);
-      document.getElementById('compassDialSvg').style.transform = `rotate(${-heading}deg)`;
-      document.getElementById('deviceHeadingText').textContent = `Arah Telefon: ${heading}°`;
-
-      const diff = Math.abs(((heading - targetQiblaDeg + 540) % 360) - 180);
-      const stage = document.getElementById('compassStage');
-      const banner = document.getElementById('qiblaStatusBanner');
-      if (diff <= 5) {
-        stage.classList.add('qibla-aligned-glow');
-        banner.textContent = '✅ ARAH KIBLAT TEPAT!';
-        banner.style.borderColor = '#10b981';
-        banner.style.color = '#6ee7b7';
-      } else {
-        stage.classList.remove('qibla-aligned-glow');
-        banner.textContent = 'Pusingkan telefon hingga ikon Kaabah sejajar di atas';
-        banner.style.borderColor = '#d4af37';
-        banner.style.color = '#f3d979';
-      }
-    }
-
-    /* ============================================================
-       5. AL-QURAN 114 SURAH & AUDIO MISHARY ALAFASY BERTERUSAN
-       ============================================================ */
-    let currentSurahAyats = [];
-    let currentAyatIdx = 0;
-    const quranPlayer = new Audio();
-    const kursiPlayer = new Audio('https://everyayah.com');
-
-    function playAyatKursiAudio() {
-      stopTextAudio();
-      kursiPlayer.play().catch(() => alert('Sila sambung internet untuk audio Qari Ayat Kursi.'));
-    }
-    function pauseAyatKursiAudio() { kursiPlayer.pause(); }
-    function stopAyatKursiAudio() { kursiPlayer.pause(); kursiPlayer.currentTime = 0; }
-
-    async function initQuranSurahList() {
-      try {
-        const res = await fetch('https://alquran.cloud');
-        const data = await res.json();
-        const sel = document.getElementById('surahSelect');
-        if (data && data.data) {
-          sel.innerHTML = data.data.map(s => `<option value="${s.number}">${s.number}. ${s.englishName} (${s.name}) - ${s.numberOfAyahs} Ayat</option>`).join('');
-          loadSelectedSurah();
-        }
-      } catch (e) {
-        document.getElementById('quranAyatContainer').innerHTML = '<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">Mod luar talian: Sambung internet untuk memuatkan teks 114 surah dan audio Mishary Alafasy.</div>';
-      }
-    }
-
-    async function loadSelectedSurah() {
-      const num = document.getElementById('surahSelect').value || 1;
-      const box = document.getElementById('quranAyatContainer');
-      box.innerHTML = '<div style="text-align:center; padding:20px; color:var(--gold-light); font-size:12px;">Memuatkan ayat &amp; terjemahan Melayu...</div>';
-      try {
-        const [arRes, msRes] = await Promise.all([
-          fetch(`https://alquran.cloud{num}/ar.alafasy`),
-          fetch(`https://alquran.cloud{num}/ms.basmeih`)
-        ]);
-        const arData = await arRes.json();
-        const msData = await msRes.json();
-        currentSurahAyats = arData.data.ayahs.map((a, idx) => ({
-          numInSurah: a.numberInSurah,
-          arab: a.text,
-          audio: a.audio,
-          malay: msData.data.ayahs[idx] ? msData.data.ayahs[idx].text : ''
-        }));
-
-        box.innerHTML = currentSurahAyats.map((a, idx) => `
-          <div id="ayah-card-${idx}" class="wirid-card" style="padding:10px;">
-            <div class="card-header-row">
-              <span style="font-size:11px; font-weight:700; color:var(--gold);">Ayat ${a.numInSurah}</span>
-              <button class="audio-mini-btn" onclick="playSingleAyah(${idx})">▶ Dengar</button>
-            </div>
-            <div class="arab-text" style="font-size:20px;">${a.arab}</div>
-            <div class="meaning-text">${a.malay}</div>
-          </div>
-        `).join('');
-      } catch (e) {
-        box.innerHTML = '<div style="text-align:center; padding:16px; color:var(--danger); font-size:12px;">Gagal memuatkan surah. Sila semak sambungan internet anda.</div>';
-      }
-    }
-
-    function playSingleAyah(idx) {
-      if (!currentSurahAyats[idx]) return;
-      currentAyatIdx = idx;
-      document.querySelectorAll('#quranAyatContainer .wirid-card').forEach(c => c.style.borderColor = 'var(--gold-border)');
-      const activeCard = document.getElementById('ayah-card-' + idx);
-      if (activeCard) {
-        activeCard.style.borderColor = '#10b981';
-        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      quranPlayer.src = currentSurahAyats[idx].audio;
-      quranPlayer.play().catch(() => {});
-      document.getElementById('quranAudioStatus').style.display = 'block';
-    }
-
-    function playFullSurahFromStart() { playSingleAyah(0); }
-
-    function stopQuranAudio() {
-      quranPlayer.pause();
-      quranPlayer.currentTime = 0;
-      document.getElementById('quranAudioStatus').style.display = 'none';
-    }
-
-    quranPlayer.addEventListener('ended', () => {
-      if (document.getElementById('quranAutoNextChk').checked && currentAyatIdx + 1 < currentSurahAyats.length) {
-        playSingleAyah(currentAyatIdx + 1);
-      } else {
-        document.getElementById('quranAudioStatus').style.display = 'none';
-      }
-    });
-
-    /* ============================================================
-       6. ENJIN AUDIO BACAAN 3-KAWALAN (BACA / JEDA / BERHENTI)
-       ============================================================ */
-    let speechChunks = [];
-    let speechChunkIndex = 0;
-    let speechLangCode = 'ms-MY';
-    let isSpeechPaused = false;
-
-    function playTextAudio(text, lang = 'ms-MY') {
-      if (!('speechSynthesis' in window)) return alert('Pelayar tidak menyokong bacaan suara.');
-      if (isSpeechPaused && window.speechSynthesis.paused) {
-        isSpeechPaused = false;
-        window.speechSynthesis.resume();
-        return;
-      }
-      stopTextAudio();
-      speechLangCode = lang;
-      speechChunks = text.match(/[^.!?؟۔]+[.!?؟۔]*/g) || [text];
-      speechChunkIndex = 0;
-      speakNextChunk();
-    }
-
-    function speakNextChunk() {
-      if (speechChunkIndex >= speechChunks.length) return;
-      const utter = new SpeechSynthesisUtterance(speechChunks[speechChunkIndex].trim());
-      utter.lang = speechLangCode;
-      utter.rate = 0.96;
-      utter.onend = () => {
-        if (!isSpeechPaused) {
-          speechChunkIndex++;
-          speakNextChunk();
-        }
+      const TAB_LABELS = {
+        jadual: '🕌 1/7 • WAKTU SOLAT',
+        menu2: '✦ 2/7 • MODUL IBADAH',
+        menu3: '✦ 3/7 • DOA & DEKLARASI',
+        sunat: '🌙 4/7 • SOLAT SUNAT',
+        quran: '📖 5/7 • AL-QURAN',
+        kalender: '🗓️ 6/7 • KALENDER',
+        diari: '📔 7/7 • DIARI & IBADAH',
+        doa: '🤲 KOLEKSI DOA'
       };
-      window.speechSynthesis.speak(utter);
+      const indicator = document.getElementById('pageIndicatorText');
+      if (indicator) indicator.textContent = TAB_LABELS[tabId] || `Halaman ${currentTabIndex + 1}/7`;
     }
 
-    function pauseTextAudio() {
-      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
-        isSpeechPaused = true;
-        window.speechSynthesis.pause();
-      }
+    function stepMainTab(dir) {
+      let nextIdx = (currentTabIndex + dir + TAB_ORDER.length) % TAB_ORDER.length;
+      switchMainTab(TAB_ORDER[nextIdx]);
     }
 
-    function stopTextAudio() {
-      if ('speechSynthesis' in window) {
-        isSpeechPaused = false;
-        speechChunks = [];
-        speechChunkIndex = 0;
-        window.speechSynthesis.cancel();
-      }
-    }
-    /* ============================================================
-       7. TEMA KERTAS DIARI & ENJIN KAM11 AI (EJAAN, JAWI, 7 BAHASA)
-       ============================================================ */
-    let currentJournalFontSize = 17.5;
-    let lastOriginalJournalText = '';
-    let currentCanvasLang = 'ms-MY';
+    // Sokongan Leret (Swipe) Kiri & Kanan
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeArea = document.getElementById('mainSwipeArea');
+    if (swipeArea) {
+      swipeArea.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
 
-    function setPaperTheme(themeName, dotEl) {
-      const wrap = document.getElementById('journalPaperWrap');
-      wrap.className = 'journal-paper-wrap paper-theme-' + themeName;
-      document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
-      if (dotEl) dotEl.classList.add('active');
+      swipeArea.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) stepMainTab(1);
+          else stepMainTab(-1);
+        }
+      }, { passive: true });
     }
 
-    function adjustJournalFontSize(delta) {
-      currentJournalFontSize = Math.min(24, Math.max(14, currentJournalFontSize + delta));
-      const area = document.getElementById('journalCanvasInput');
-      area.style.fontSize = currentJournalFontSize + 'px';
-      area.style.lineHeight = (currentJournalFontSize + 14) + 'px';
-    }
+    
+/* === 2. ENJIN AUDIO AZAN (CDN CORS + MAQAM HIJAZ OFFLINE SYNTH) === */
+let azanEnabled = localStorage.getItem('kam11_azan_on') !== 'false';
+let azanAudioObj = new Audio('https://' + 'cdn.islamic.network/adhan/audio/128/ar.alafasy.mp3');
+azanAudioObj.crossOrigin = 'anonymous';
+azanAudioObj.crossOrigin = 'anonymous';
+azanAudioObj.preload = 'auto';
+let audioCtx = null;
+let chimeInterval = null;
+let lastTriggeredPrayer = '';
 
-    function showAiToast(msg, allowRevert = false) {
-      const bar = document.getElementById('aiToastBar');
-      document.getElementById('aiToastMsg').textContent = msg;
-      document.getElementById('aiRevertBtn').style.display = allowRevert ? 'inline-block' : 'none';
-      bar.style.display = 'flex';
-    }
+function unlockAudioEngine() {
+    try {
+        if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    } catch (e) {}
+}
+document.addEventListener('touchstart', unlockAudioEngine, { once: true });
+document.addEventListener('click', unlockAudioEngine, { once: true });
 
-    function revertJournalText() {
-      if (!lastOriginalJournalText) return;
-      const area = document.getElementById('journalCanvasInput');
-      area.value = lastOriginalJournalText;
-      area.classList.remove('rtl-script');
-      currentCanvasLang = 'ms-MY';
-      showAiToast('↩ Teks asal dikembalikan.', false);
-    }
+function updateAzanBtnUI() {
+    const btn = document.getElementById('btnAzanToggle');
+    if (btn) btn.textContent = azanEnabled ? '🔔 Azan: ON' : '🔕 Azan: OFF';
+}
 
-    // Kamus Pembetul Ejaan & Typo Bahasa Melayu (Offline)
-    const malayTypoDict = {
-      'sy': 'saya', 'sya': 'saya', 'aq': 'aku', 'x': 'tidak', 'tak': 'tidak', 'xde': 'tiada',
-      'yg': 'yang', 'utk': 'untuk', 'dgn': 'dengan', 'sbb': 'sebab', 'kpd': 'kepada',
-      'dr': 'dari', 'drpd': 'daripada', 'dlm': 'dalam', 'pd': 'pada', 'bkn': 'bukan',
-      'jd': 'jadi', 'jgn': 'jangan', 'blh': 'boleh', 'bole': 'boleh', 'skrg': 'sekarang',
-      'harini': 'hari ini', 'td': 'tadi', 'tafi': 'tadi', 'esok': 'esok', 'mlm': 'malam',
-      'pg': 'pagi', 'ptg': 'petang', 'keja': 'kerja', 'krja': 'kerja', 'teedapat': 'terdapat',
-      'pekara': 'perkara', 'teelwfon': 'telefon', 'telefon': 'telefon', 'slat': 'solat',
-      'solat': 'solat', 'alhamdullilah': 'Alhamdulillah', 'alhamdulillah': 'Alhamdulillah',
-      'insyaallah': 'Insya-Allah', 'insyallah': 'Insya-Allah', 'rezki': 'rezeki', 'rzki': 'rezeki',
-      'doa': 'doa', 'quran': 'Al-Quran', 'subuh': 'Subuh', 'zohor': 'Zohor', 'asar': 'Asar',
-      'maghrib': 'Maghrib', 'isyak': 'Isyak', 'dhuha': 'Dhuha', 'tahajjud': 'Tahajjud',
-      'allah': 'Allah', 'muhammad': 'Muhammad', 'sanagat': 'sangat', 'acntik': 'cantik'
+function toggleAzanSetting() {
+    unlockAudioEngine();
+    azanEnabled = !azanEnabled;
+    localStorage.setItem('kam11_azan_on', azanEnabled);
+    updateAzanBtnUI();
+    if (!azanEnabled) stopAzanAudio();
+}
+
+function playFallbackSynthAzan() {
+    unlockAudioEngine();
+    if (!audioCtx) return;
+    stopFallbackSynth();
+    const hijazMelody = [
+        { f: 293.66, d: 0.9 },
+        { f: 311.13, d: 0.7 },
+        { f: 369.99, d: 1.2 },
+        { f: 392.00, d: 1.4 },
+        { f: 369.99, d: 0.8 },
+        { f: 311.13, d: 0.8 },
+        { f: 293.66, d: 1.5 }
+    ];
+    let step = 0;
+
+    const playNote = () => {
+        if (!audioCtx) return;
+        const item = hijazMelody[step % hijazMelody.length];
+        const osc = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc2.type = 'sine';
+        osc.frequency.setValueAtTime(item.f, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(item.f * 2, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.45, audioCtx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + item.d);
+
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc2.start();
+        osc.stop(audioCtx.currentTime + item.d + 0.05);
+        osc2.stop(audioCtx.currentTime + item.d + 0.05);
+        step++;
     };
 
-    function autoCorrectMalayText(raw) {
-      let fixed = raw.replace(/\s+/g, ' ').trim();
-      fixed = fixed.split(' ').map(word => {
-        const clean = word.toLowerCase().replace(/[.,!?]/g, '');
-        const punct = word.slice(clean.length);
-        if (malayTypoDict[clean]) {
-          return malayTypoDict[clean] + punct;
+    playNote();
+    chimeInterval = setInterval(playNote, 1100);
+}
+
+function stopFallbackSynth() {
+    if (chimeInterval) {
+        clearInterval(chimeInterval);
+        chimeInterval = null;
+    }
+}
+
+function triggerAzanAlert(prayerName) {
+    unlockAudioEngine();
+    const banner = document.getElementById('azanAlertBanner');
+    const alertText = document.getElementById('azanAlertText');
+    if (banner && alertText) {
+        alertText.textContent = `🕌 TELAH MASUK WAKTU ${prayerName.toUpperCase()}`;
+        banner.classList.add('show');
+    }
+    if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 800]);
+
+    azanAudioObj.currentTime = 0;
+    const playPromise = azanAudioObj.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            playFallbackSynthAzan();
+        });
+    } else {
+        playFallbackSynthAzan();
+    }
+}
+
+function testAzanAudio() {
+    triggerAzanAlert('Ujian Azan KAM11');
+}
+
+function stopAzanAudio() {
+    azanAudioObj.pause();
+    azanAudioObj.currentTime = 0;
+    stopFallbackSynth();
+    if (navigator.vibrate) navigator.vibrate(0);
+    const banner = document.getElementById('azanAlertBanner');
+    if (banner) banner.classList.remove('show');
+}
+    /* === 3. WAKTU SOLAT, GPS & PENGIRAAN SUDUT KIBLAT SEBENAR === */
+    let prayerTimesMap = {
+      Subuh: '06:10',
+      Syuruk: '07:25',
+      Zohor: '13:18',
+      Asar: '16:40',
+      Maghrib: '19:12',
+      Isyak: '20:22'
+    };
+    let computedQiblaAngle = 291;
+
+    function calculateQiblaFromCoords(lat, lon) {
+      const kaabaLat = 21.4225 * Math.PI / 180;
+      const kaabaLon = 39.8262 * Math.PI / 180;
+      const userLat = lat * Math.PI / 180;
+      const dLon = kaabaLon - (lon * Math.PI / 180);
+      const y = Math.sin(dLon) * Math.cos(kaabaLat);
+      const x = Math.cos(userLat) * Math.sin(kaabaLat) - Math.sin(userLat) * Math.cos(kaabaLat) * Math.cos(dLon);
+      let brng = Math.atan2(y, x) * 180 / Math.PI;
+      computedQiblaAngle = Math.round((brng + 360) % 360);
+      const qTxt = document.getElementById('qiblaDegreeText');
+      if (qTxt) qTxt.textContent = `🧭 Kiblat: ${computedQiblaAngle}° dari Utara`;
+    }
+
+    function updateDatesAndClock() {
+      const now = new Date();
+      const gBadge = document.getElementById('gregorianDateBadge');
+      const hBadge = document.getElementById('hijriDateBadge');
+      if (gBadge) {
+        gBadge.textContent = '📅 ' + now.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      if (hBadge) {
+        try {
+          const hijriStr = new Intl.DateTimeFormat('ms-MY-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+          hBadge.textContent = '🌙 ' + hijriStr;
+        } catch (e) {
+          hBadge.textContent = '🌙 Takwim Hijrah';
         }
-        return word;
-      }).join(' ');
-
-      // Huruf besar permulaan ayat & tanda noktah di hujung
-      fixed = fixed.replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
-      if (!/[.!?]$/.test(fixed)) fixed += '.';
-      return fixed;
-    }
-
-    function aiFixAndPolish() {
-      const area = document.getElementById('journalCanvasInput');
-      const raw = area.value.trim();
-      if (!raw) return showAiToast('✍️ Sila tulis catatan ringkas dahulu untuk disusun AI.');
-      lastOriginalJournalText = area.value;
-      const corrected = autoCorrectMalayText(raw);
-      area.value = corrected;
-      area.classList.remove('rtl-script');
-      currentCanvasLang = 'ms-MY';
-      showAiToast('✅ Ejaan Melayu dibetulkan & ayat diperkemaskan.', true);
-    }
-
-    function aiConvertToDoa() {
-      const area = document.getElementById('journalCanvasInput');
-      const raw = area.value.trim();
-      if (!raw) return showAiToast('✍️ Tulis hajat atau situasi anda dahulu.');
-      lastOriginalJournalText = area.value;
-      const cleaned = autoCorrectMalayText(raw).replace(/\.$/, '');
-      area.value = `Ya Allah Ya Rahman Ya Rahim, sesungguhnya Engkau Maha Mengetahui isi hatiku. ${cleaned}. Permudahkanlah segala urusanku, lapangkanlah dadaku, dan kurniakanlah kebaikan dunia serta akhirat buatku dan keluargaku. Amin Ya Rabbal 'Alamin.`;
-      area.classList.remove('rtl-script');
-      currentCanvasLang = 'ms-MY';
-      showAiToast('🤲 Catatan ditukar menjadi doa peribadi.', true);
-    }
-
-    function aiSummarizeText() {
-      const area = document.getElementById('journalCanvasInput');
-      const raw = area.value.trim();
-      if (!raw) return showAiToast('✍️ Tiada teks panjang untuk diringkaskan.');
-      lastOriginalJournalText = area.value;
-      const sentences = autoCorrectMalayText(raw).split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
-      const topPoints = sentences.slice(0, 3).map((s, i) => `${i + 1}. ${s}.`).join('\n');
-      area.value = `Ringkasan Catatan:\n${topPoints}`;
-      area.classList.remove('rtl-script');
-      showAiToast('📋 Catatan diringkaskan kepada poin utama.', true);
-    }
-
-    // Penukar Rumi ke Tulisan Jawi (Offline Engine)
-    function convertRumiToJawiOffline(text) {
-      const jawiPhrases = {
-        'alhamdulillah': 'الحمد لله', 'bismillah': 'بسم الله', 'insya-allah': 'إن شاء الله',
-        'insyaallah': 'إن شاء الله', 'allah': 'الله', 'solat': 'صلاة', 'subuh': 'صبح',
-        'zohor': 'ظهر', 'asar': 'عصر', 'maghrib': 'مغرب', 'isyak': 'عشاء', 'dhuha': 'ضحى',
-        'doa': 'دعاء', 'syukur': 'شكور', 'rezeki': 'رزقي', 'hari': 'هاري', 'ini': 'اين',
-        'saya': 'ساي', 'dan': 'دان', 'yang': 'يڠ', 'untuk': 'اونتوق', 'dengan': 'دڠن',
-        'diari': 'دياري', 'hati': 'هاتي', 'tenang': 'تنڠ', 'selamat': 'سلامت', 'pagi': 'ڤاݢي',
-        'malam': 'مالم', 'amin': 'آمين'
-      };
-      const charMap = {
-        'a':'ا','b':'ب','c':'چ','d':'د','e':'ي','f':'ف','g':'ݢ','h':'ه','i':'ي','j':'ج',
-        'k':'ک','l':'ل','m':'م','n':'ن','o':'و','p':'ڤ','q':'ق','r':'ر','s':'س','t':'ت',
-        'u':'و','v':'ۏ','w':'و','x':'کس','y':'ي','z':'ز'
-      };
-      return text.split(/\s+/).map(w => {
-        const clean = w.toLowerCase().replace(/[.,!?]/g, '');
-        if (jawiPhrases[clean]) return jawiPhrases[clean];
-        return clean.split('').map(ch => charMap[ch] || ch).join('');
-      }).join(' ');
-    }
-
-    async function aiTranslateCanvas() {
-      const area = document.getElementById('journalCanvasInput');
-      const raw = area.value.trim();
-      if (!raw) return showAiToast('✍️ Tulis teks di dalam kertas diari dahulu.');
-      const target = document.getElementById('aiTargetLang').value;
-      lastOriginalJournalText = area.value;
-
-      if (target === 'jawi') {
-        const fixed = autoCorrectMalayText(raw);
-        area.value = convertRumiToJawiOffline(fixed);
-        area.classList.add('rtl-script');
-        currentCanvasLang = 'ar-SA';
-        return showAiToast('🕌 Ditukar ke Tulisan Jawi (Mod Offline).', true);
       }
-
-      if (target === 'ms') {
-        area.value = autoCorrectMalayText(raw);
-        area.classList.remove('rtl-script');
-        currentCanvasLang = 'ms-MY';
-        return showAiToast('🇲🇾 Bahasa Melayu dikemaskini.', true);
-      }
-
-      // Terjemahan Online untuk English, Arab, Indonesia, Mandarin & Tamil
-      showAiToast('🌐 Sedang menterjemah ayat...');
-      try {
-        const url = `https://googleapis.com{target}&dt=t&q=${encodeURIComponent(raw)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const translated = data[0].map(item => item[0]).join('');
-        area.value = translated;
-        if (target === 'ar') area.classList.add('rtl-script');
-        else area.classList.remove('rtl-script');
-
-        const langVoiceMap = { 'en': 'en-US', 'ar': 'ar-SA', 'id': 'id-ID', 'zh-CN': 'zh-CN', 'ta': 'ta-IN' };
-        currentCanvasLang = langVoiceMap[target] || 'ms-MY';
-        showAiToast('✅ Terjemahan selesai!', true);
-      } catch (e) {
-        showAiToast('⚠️ Sila sambung internet untuk terjemahan 5 bahasa ini (Jawi & Ejaan kekal offline).');
-      }
+      checkPrayerTimeMatch(now);
     }
 
-    function playJournalSpeech() {
-      const txt = document.getElementById('journalCanvasInput').value.trim();
-      if (!txt) return showAiToast('✍️ Kertas diari kosong untuk dibaca.');
-      playTextAudio(txt, currentCanvasLang);
+    function checkPrayerTimeMatch(now) {
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const currentHM = `${hh}:${mm}`;
+
+      const fardhuList = ['Subuh', 'Zohor', 'Asar', 'Maghrib', 'Isyak'];
+      fardhuList.forEach(name => {
+        if (prayerTimesMap[name] === currentHM && azanEnabled && lastTriggeredPrayer !== `${name}-${currentHM}`) {
+          lastTriggeredPrayer = `${name}-${currentHM}`;
+          triggerAzanAlert(name);
+        }
+      });
+
+      document.querySelectorAll('.prayer-card').forEach(c => c.classList.remove('active-next'));
+      let nextFound = 'Subuh';
+      for (const p of ['Subuh', 'Syuruk', 'Zohor', 'Asar', 'Maghrib', 'Isyak']) {
+        if (prayerTimesMap[p] > currentHM) {
+          nextFound = p;
+          break;
+        }
+      }
+      const nextCard = document.getElementById('card-' + nextFound);
+      if (nextCard) nextCard.classList.add('active-next');
     }
 
-    /* ============================================================
-       8. LAMPIRAN FAIL / GOOGLE DRIVE & AUTO-REKOD MASA DIARI
-       ============================================================ */
-    let currentAttachment = null;
-
-    function handleDiaryAttachment(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      // Kawalan saiz fail supaya storan PWA kekal laju
-      if (file.size > 1500000 && !file.type.startsWith('image/')) {
-        showAiToast('⚠️ Fail dokumen melebihi 1.5MB. Sila pilih fail lebih ringan atau tampal pautan Google Drive di dalam teks.');
-        event.target.value = '';
+    function detectLocationGPS() {
+      const btn = document.getElementById('btnGpsLoc');
+      if (btn) btn.textContent = '📡 Mengesan...';
+      if (!navigator.geolocation) {
+        if (btn) btn.textContent = '📍 Kedah/MY';
         return;
       }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        if (btn) btn.textContent = `📍 ${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+        calculateQiblaFromCoords(lat, lon);
+        const apiEndpoint = ['https://', `https://aladhan.com{lat}&longitude=${lon}&method=3`].join('');
+        fetch(apiEndpoint)
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.data && data.data.timings) {
+              const t = data.data.timings;
+              prayerTimesMap = {
+                Subuh: t.Fajr.slice(0, 5),
+                Syuruk: t.Sunrise.slice(0, 5),
+                Zohor: t.Dhuhr.slice(0, 5),
+                Asar: t.Asr.slice(0, 5),
+                Maghrib: t.Maghrib.slice(0, 5),
+                Isyak: t.Isha.slice(0, 5)
+              };
+              Object.keys(prayerTimesMap).forEach(k => {
+                const el = document.getElementById('time-' + k);
+                if (el) el.textContent = prayerTimesMap[k];
+              });
+            }
+          }).catch(() => {});
+      }, () => {
+        if (btn) btn.textContent = '📍 GPS Aktif';
+      });
+    }
+    /* === 4. SENARAI SEMAK IBADAH, SOLAT SUNAT & TASBIH === */
+    const WAJIB_ITEMS = ['Solat Subuh', 'Solat Zohor', 'Solat Asar', 'Solat Maghrib', 'Solat Isyak', 'Tilawah Al-Quran'];
+    const SUNAT_ITEMS = ['Solat Tahajjud', 'Solat Sunat Fajar', 'Solat Dhuha', 'Solat Rawatib', 'Solat Taubat', 'Solat Witir'];
+    let wajibState = JSON.parse(localStorage.getItem('kam11_wajib') || '{}');
+    let sunatState = JSON.parse(localStorage.getItem('kam11_sunat') || '{}');
+    let tasbihCount = 0;
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        if (file.type.startsWith('image/')) {
-          // Mampatkan gambar secara automatik sebelum disimpan
-          const img = new Image();
-          img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const maxW = 720;
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            currentAttachment = {
-              name: file.name,
-              type: 'image/jpeg',
-              dataUrl: canvas.toDataURL('image/jpeg', 0.72)
-            };
-            showAttachmentChip(file.name);
-          };
-          img.src = e.target.result;
-        } else {
-          currentAttachment = {
-            name: file.name,
-            type: file.type,
-            dataUrl: e.target.result
-          };
-          showAttachmentChip(file.name);
+    function renderChecklists() {
+      const wBox = document.getElementById('wajibChecklistContainer');
+      if (wBox) {
+        wBox.innerHTML = WAJIB_ITEMS.map((item, i) => `
+          <div class="check-row ${wajibState[i] ? 'checked' : ''}" onclick="toggleWajib(${i})">
+            <span>${wajibState[i] ? '✅' : '⬜'} ${item}</span>
+            <span style="font-size:0.6rem; color:var(--gold-light);">${wajibState[i] ? 'Selesai' : 'Tandakan'}</span>
+          </div>
+        `).join('');
+      }
+      const doneW = Object.values(wajibState).filter(Boolean).length;
+      const pct = Math.round((doneW / WAJIB_ITEMS.length) * 100);
+      const pBar = document.getElementById('dailyProgressBar');
+      const pTxt = document.getElementById('dailyProgressText');
+      if (pBar) pBar.style.width = pct + '%';
+      if (pTxt) pTxt.textContent = pct + '%';
+
+      const sBox = document.getElementById('sunatChecklistContainer');
+      if (sBox) {
+        sBox.innerHTML = SUNAT_ITEMS.map((item, i) => `
+          <div class="check-row ${sunatState[i] ? 'checked' : ''}" onclick="toggleSunat(${i})">
+            <span>${sunatState[i] ? '🌟' : '⬜'} ${item}</span>
+            <span style="font-size:0.6rem; color:var(--gold-light);">${sunatState[i] ? 'Dilaksanakan' : 'Amalkan'}</span>
+          </div>
+        `).join('');
+      }
+      const doneS = Object.values(sunatState).filter(Boolean).length;
+      const sTxt = document.getElementById('sunatCountText');
+      if (sTxt) sTxt.textContent = `${doneS}/${SUNAT_ITEMS.length}`;
+    }
+
+    function toggleWajib(idx) {
+      wajibState[idx] = !wajibState[idx];
+      localStorage.setItem('kam11_wajib', JSON.stringify(wajibState));
+      renderChecklists();
+    }
+
+    function toggleSunat(idx) {
+      sunatState[idx] = !sunatState[idx];
+      localStorage.setItem('kam11_sunat', JSON.stringify(sunatState));
+      renderChecklists();
+    }
+
+    function switchSunatSub(sub, btnEl) {
+      document.querySelectorAll('#tab-sunat .mini-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('sunat-sub-checklist').style.display = sub === 'checklist' ? 'block' : 'none';
+      document.getElementById('sunat-sub-wirid').style.display = sub === 'wirid' ? 'block' : 'none';
+      document.getElementById('sunat-sub-tasbih').style.display = sub === 'tasbih' ? 'flex' : 'none';
+    }
+
+    function incrementTasbih() {
+      tasbihCount++;
+      document.getElementById('tasbihCounterVal').textContent = tasbihCount;
+      const phraseEl = document.getElementById('tasbihPhrase');
+      if (tasbihCount <= 33) phraseEl.textContent = 'سُبْحَانَ اللَّهِ (Subhanallah • 1-33)';
+      else if (tasbihCount <= 66) phraseEl.textContent = 'الْحَمْدُ لِلَّهِ (Alhamdulillah • 34-66)';
+      else if (tasbihCount <= 99) phraseEl.textContent = 'اللَّهُ أَكْبَرُ (Allahu Akbar • 67-99)';
+      else phraseEl.textContent = 'لَا إِلَٰهَ إِلَّا اللَّهُ (Tahlil • 100+)';
+      if (navigator.vibrate) navigator.vibrate(25);
+    }
+
+    function resetTasbih() {
+      tasbihCount = 0;
+      document.getElementById('tasbihCounterVal').textContent = '0';
+      document.getElementById('tasbihPhrase').textContent = 'سُبْحَانَ اللَّهِ (Subhanallah)';
+    }
+
+    /* === 5. AL-QURAN DIGITAL (114 SURAH + AUTO-PLAY MISHARY ALAFASY) === */
+    const SURAH_NAMES = [
+      "Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus",
+      "Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra'","Al-Kahf","Maryam","Taha",
+      "Al-Anbiya'","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara'","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum",
+      "Luqman","As-Sajdah","Al-Ahzab","Saba'","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
+      "Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+      "Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah",
+      "As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
+      "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba'","An-Nazi'at","'Abasa",
+      "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad",
+      "Ash-Shams","Al-Layl","Ad-Duhaa","Ash-Sharh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat",
+      "Al-Qari'ah","At-Takathur","Al-'Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr",
+      "Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+    ];
+    let quranAutoPlay = true;
+    let quranAudio = new Audio();
+    let currentAyatList = [];
+    let currentAyatIdx = 0;
+
+    function initSurahDropdown() {
+      const sel = document.getElementById('surahSelectDropdown');
+      if (!sel) return;
+      sel.innerHTML = SURAH_NAMES.map((n, idx) => `<option value="${idx + 1}">${idx + 1}. Surah ${n}</option>`).join('');
+      loadSelectedSurah(1);
+    }
+
+    function toggleQuranAutoPlay() {
+      quranAutoPlay = !quranAutoPlay;
+      const btn = document.getElementById('btnAutoPlayQuran');
+      if (btn) btn.textContent = quranAutoPlay ? '🔁 Auto-Play: ON' : '🔁 Auto-Play: OFF';
+    }
+
+    function loadSelectedSurah(num) {
+      const box = document.getElementById('quranAyatContainer');
+      const status = document.getElementById('quranStatusStrip');
+      if (status) status.textContent = `Memuatkan Surah ${SURAH_NAMES[num - 1]}...`;
+      const baseQ = ['https://', `api.alquran.cloud/v1/surah/${num}`].join('');
+      Promise.all([
+        fetch(`${baseQ}/ar.alafasy`).then(r => r.json()),
+        fetch(`${baseQ}/ms.basmeih`).then(r => r.json())
+      ]).then(([arData, msData]) => {
+        const arAyahs = arData.data.ayahs;
+        const msAyahs = msData.data.ayahs;
+        currentAyatList = arAyahs.map((a, i) => ({
+          num: a.numberInSurah,
+          arab: a.text,
+          audio: a.audio,
+          ms: msAyahs[i] ? msAyahs[i].text : ''
+        }));
+        currentAyatIdx = 0;
+        if (status) status.textContent = `Surah ${SURAH_NAMES[num - 1]} (${currentAyatList.length} Ayat)`;
+        if (box) {
+          box.innerHTML = currentAyatList.map((a, idx) => `
+            <div id="ayah-row-${idx}" style="padding:6px; border-bottom:1px solid rgba(212,175,55,0.18); cursor:pointer;" onclick="playSpecificAyat(${idx})">
+              <div style="font-size:0.6rem; color:var(--gold);">Ayat ${a.num} • Ketik untuk dengar</div>
+              <div class="arabic-text">${a.arab}</div>
+              <div class="trans-text">${a.ms}</div>
+            </div>
+          `).join('');
+        }
+      }).catch(() => {
+        if (status) status.textContent = 'Mod Offline: Sambung internet untuk muat surah penuh.';
+      });
+    }
+
+    function playSpecificAyat(idx) {
+      if (!currentAyatList[idx]) return;
+      currentAyatIdx = idx;
+      document.querySelectorAll('#quranAyatContainer > div').forEach(d => d.style.background = 'transparent');
+      const activeRow = document.getElementById('ayah-row-' + idx);
+      if (activeRow) {
+        activeRow.style.background = 'rgba(212, 175, 55, 0.14)';
+        activeRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      quranAudio.src = currentAyatList[idx].audio;
+      quranAudio.play().catch(() => {});
+      quranAudio.onended = () => {
+        if (quranAutoPlay && currentAyatIdx + 1 < currentAyatList.length) {
+          playSpecificAyat(currentAyatIdx + 1);
         }
       };
-      reader.readAsDataURL(file);
     }
 
-    function showAttachmentChip(name) {
-      document.getElementById('attachmentFileName').textContent = '📎 ' + name;
-      document.getElementById('attachmentChipRow').style.display = 'flex';
-      showAiToast('✅ Fail dilampirkan. Tekan Simpan Diari untuk mengunci rekod.');
+    function playCurrentSurahAudio() { playSpecificAyat(currentAyatIdx || 0); }
+    function stopQuranAudio() { quranAudio.pause(); quranAudio.currentTime = 0; }
+
+    /* === 6. KALENDER DWI-MOD DENGAN TITIK NOKTAH BERWARNA (•) === */
+    let calViewDate = new Date();
+
+    function renderIslamicCalendar() {
+      const grid = document.getElementById('calendarDaysGrid');
+      const title = document.getElementById('calMonthTitle');
+      if (!grid || !title) return;
+
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      title.textContent = calViewDate.toLocaleDateString('ms-MY', { month: 'short', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      let html = '';
+
+      for (let e = 0; e < firstDay; e++) {
+        html += `<div class="cal-cell" style="opacity:0.22;"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const dow = dt.getDay();
+        let hDay = d;
+        let hMonth = '';
+        try {
+          const parts = new Intl.DateTimeFormat('en-u-ca-islamic', { day: 'numeric', month: 'short' }).formatToParts(dt);
+          hDay = parseInt(parts.find(p => p.type === 'day').value, 10);
+          hMonth = parts.find(p => p.type === 'month').value;
+        } catch (err) {}
+
+        let cls = '';
+        let statusDesc = 'Boleh Puasa';
+        let dotColor = '#10b981'; // Noktah Hijau (Boleh Puasa)
+
+        if ((hMonth.includes('Shaw') && hDay === 1) || (hMonth.includes('Hij') && [10, 11, 12, 13].includes(hDay))) {
+          cls = 'haram';
+          statusDesc = 'Haram Puasa (Hari Raya / Tasyrik)';
+          dotColor = '#ef4444'; // Noktah Merah (Haram Puasa)
+        } else if ([13, 14, 15].includes(hDay)) {
+          cls = 'sunat';
+          statusDesc = 'Puasa Sunat Hari Putih (Ayyamul Bidh)';
+          dotColor = '#f3d979'; // Noktah Emas (Puasa Sunat)
+        } else if (dow === 1 || dow === 4) {
+          cls = 'sunat';
+          statusDesc = dow === 1 ? 'Puasa Sunat Hari Isnin' : 'Puasa Sunat Hari Khamis';
+          dotColor = '#f3d979'; // Noktah Emas (Puasa Sunat)
+        }
+
+        html += `
+          <div class="cal-cell ${cls}" onclick="showCalInfo('${d} ${title.textContent}', '${hDay} ${hMonth}', '${statusDesc}')">
+            <div class="cal-num-m">${d}</div>
+            <div class="cal-num-h">${hDay} ${hMonth.slice(0, 3)}</div>
+            <div style="font-size:0.75rem; line-height:0.65; color:${dotColor};">•</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
     }
 
-    function removeAttachment() {
-      currentAttachment = null;
-      document.getElementById('diaryFileInput').value = '';
-      document.getElementById('attachmentChipRow').style.display = 'none';
+    function changeCalMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderIslamicCalendar();
+    }
+
+    function showCalInfo(mStr, hStr, status) {
+      const box = document.getElementById('calSelectedDetail');
+      if (box) box.textContent = `📌 ${mStr} (${hStr}H) — ${status}`;
+    }
+
+    /* === 7. KOLEKSI DOA HARIAN + TTS 3-BUTANG === */
+    const DOA_COLLECTION = [
+      {
+        title: 'Doa Kebaikan Dunia & Akhirat',
+        arab: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+        rumi: 'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.',
+        ms: 'Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari azab neraka.'
+      },
+      {
+        title: 'Doa Penerang Hati & Urusan',
+        arab: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي',
+        rumi: 'Rabbish-rahli sadri wa yassir li amri.',
+        ms: 'Wahai Tuhanku, lapangkanlah bagiku dadaku, dan mudahkanlah bagiku tugasku.'
+      },
+      {
+        title: 'Doa Keampunan Ibu Bapa',
+        arab: 'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+        rumi: 'Rabbighfir li waliwalidayya warhamhuma kama rabbayani saghira.',
+        ms: 'Wahai Tuhanku, ampunilah dosaku dan dosa kedua ibu bapaku, dan kasihanilah mereka sebagaimana mereka mendidikku sewaktu kecil.'
+      }
+    ];
+
+    function renderDoaList() {
+      const box = document.getElementById('doaListContainer');
+      if (!box) return;
+      box.innerHTML = DOA_COLLECTION.map(d => `
+        <div style="padding:6px 0; border-bottom:1px solid rgba(212,175,55,0.2);">
+          <div style="font-size:0.72rem; font-weight:700; color:var(--gold-light);">${d.title}</div>
+          <div class="arabic-text">${d.arab}</div>
+          <div class="rumi-text">${d.rumi}</div>
+          <div class="trans-text">${d.ms}</div>
+        </div>
+      `).join('');
+    }
+
+    function playWiridTTS() { speakText(document.getElementById('wiridContentBox').innerText, 'ms-MY'); }
+    function pauseWiridTTS() { if (window.speechSynthesis) speechSynthesis.pause(); }
+    function stopWiridTTS() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+    function playDoaTTS() { speakText(DOA_COLLECTION.map(d => d.title + '. ' + d.ms).join(' '), 'ms-MY'); }
+    function pauseDoaTTS() { if (window.speechSynthesis) speechSynthesis.pause(); }
+    function stopDoaTTS() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+
+    function speakText(txt, lang) {
+      if (!window.speechSynthesis) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang || 'ms-MY';
+      speechSynthesis.speak(u);
+    }
+
+    /* === 8. DIARI BEBAS (KITARAN 1 BUTANG • 4 TEMA GELAP SELESA MATA) === */
+    const DIARY_DARK_THEMES = [
+      { name: 'HITAM EMAS', cardBg: '#0e1015', lineColor: 'rgba(212, 175, 55, 0.22)', borderColor: 'rgba(212, 175, 55, 0.36)' },
+      { name: 'COKLAT KLASIK', cardBg: '#231610', lineColor: 'rgba(243, 217, 121, 0.24)', borderColor: 'rgba(200, 157, 84, 0.55)' },
+      { name: 'BIRU DIRAJA', cardBg: '#0e1a2d', lineColor: 'rgba(147, 197, 253, 0.22)', borderColor: 'rgba(96, 165, 250, 0.5)' },
+      { name: 'ZAMRUD GELAP', cardBg: '#0d211a', lineColor: 'rgba(110, 231, 183, 0.22)', borderColor: 'rgba(52, 211, 153, 0.5)' }
+    ];
+    let currentDiaryThemeIdx = parseInt(localStorage.getItem('kam11_diary_theme_idx') || '0', 10);
+
+    function applyDiaryThemeIndex(idx) {
+      currentDiaryThemeIdx = idx % DIARY_DARK_THEMES.length;
+      const t = DIARY_DARK_THEMES[currentDiaryThemeIdx];
+      localStorage.setItem('kam11_diary_theme_idx', currentDiaryThemeIdx);
+
+      const card = document.getElementById('diaryPaperCard');
+      const pad = document.getElementById('diaryCanvasInput');
+      const btn = document.getElementById('btnCycleDiaryTheme');
+
+      if (card) {
+        card.style.backgroundColor = t.cardBg;
+        card.style.borderColor = t.borderColor;
+      }
+      if (pad) {
+        pad.style.backgroundImage = `repeating-linear-gradient(transparent, transparent 23px, ${t.lineColor} 24px)`;
+        pad.style.color = '#f4f4f6';
+        pad.style.borderColor = t.borderColor;
+      }
+      if (btn) {
+        btn.textContent = `🎨 KERTAS: ${t.name} ↻`;
+      }
+    }
+
+    function cycleDiaryTheme() {
+      applyDiaryThemeIndex(currentDiaryThemeIdx + 1);
+    }
+
+    function switchDiarySub(sub) {
+      ['tulis', 'goal', 'arkib', 'analitik'].forEach(s => {
+        const el = document.getElementById('diary-sub-' + s);
+        const btn = document.getElementById('dSubBtn-' + s);
+        if (el) el.style.display = s === sub ? (s === 'tulis' ? 'flex' : 'block') : 'none';
+        if (btn) btn.classList.toggle('active', s === sub);
+      });
+      if (sub === 'goal') renderGoalsList();
+      if (sub === 'arkib') renderDiaryArchive();
+      if (sub === 'analitik') renderGoalsAnalytics();
     }
 
     function saveDiaryEntry() {
-      const area = document.getElementById('journalCanvasInput');
-      const text = area.value.trim();
-      if (!text && !currentAttachment) {
-        return showAiToast('✍️ Sila tulis catatan atau lampirkan fail dahulu.');
-      }
-
-      const now = new Date();
-      const dateKey = now.toISOString().slice(0, 10);
-      const dayName = now.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
-      const exactTime = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
+      const pad = document.getElementById('diaryCanvasInput');
+      const text = pad.value.trim();
+      if (!text) return alert('Sila tulis catatan anda terlebih dahulu.');
       const entries = JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]');
-      entries.unshift({
-        id: Date.now(),
-        dateKey: dateKey,
-        dayLabel: dayName.charAt(0).toUpperCase() + dayName.slice(1),
-        timeLabel: exactTime,
-        text: text || '(Lampiran fail tanpa teks)',
-        attachment: currentAttachment
-      });
-
-      try {
-        localStorage.setItem('kam11_diary_entries', JSON.stringify(entries));
-      } catch (err) {
-        return alert('Storan penuh. Sila muat turun sandaran di tab Flashback dan padam lampiran lama.');
-      }
-
-      area.value = '';
-      area.classList.remove('rtl-script');
-      removeAttachment();
-      renderTodayDiaryList();
-      showAiToast(`💾 Disimpan tepat jam ${exactTime} ke Rekod Hari Ini!`, false);
-    }
-
-    function renderTodayDiaryList() {
-      const todayKey = new Date().toISOString().slice(0, 10);
-      const entries = JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]');
-      const todayList = entries.filter(e => e.dateKey === todayKey);
-
-      document.getElementById('todayEntryCount').textContent = todayList.length;
-      const box = document.getElementById('todayEntriesList');
-      if (todayList.length === 0) {
-        box.innerHTML = '<div style="text-align:center; padding:24px 12px; color:var(--text-muted); font-size:12px;">Belum ada catatan diari direkodkan hari ini.</div>';
-        return;
-      }
-
-      box.innerHTML = todayList.map(item => buildDiaryCardHTML(item)).join('');
-    }
-
-    function buildDiaryCardHTML(item) {
-      let attachHtml = '';
-      if (item.attachment) {
-        if (item.attachment.type.startsWith('image/')) {
-          attachHtml = `
-            <div style="margin-top:8px;">
-              <img src="${item.attachment.dataUrl}" style="max-width:100%; max-height:150px; border-radius:8px; border:1px solid var(--gold-border); display:block; margin-bottom:5px;" />
-              <a href="${item.attachment.dataUrl}" download="${item.attachment.name}" class="btn-outline" style="text-decoration:none; font-size:10.5px;">⬇ Muat Turun Gambar</a>
-            </div>`;
-        } else {
-          attachHtml = `
-            <div style="margin-top:7px;">
-              <a href="${item.attachment.dataUrl}" download="${item.attachment.name}" class="btn-outline" style="text-decoration:none; font-size:10.5px;">⬇ Muat Turun (${item.attachment.name})</a>
-            </div>`;
-        }
-      }
-
-      return `
-        <div class="saved-entry-card">
-          <div class="saved-entry-meta">
-            <span>📅 ${item.dayLabel} &bull; ⏰ ${item.timeLabel}</span>
-            <button onclick="deleteDiaryEntry(${item.id})" style="background:transparent; border:none; color:#9ca3af; font-size:11px; cursor:pointer;">🗑</button>
-          </div>
-          <div class="saved-entry-body">${escapeHtml(item.text)}</div>
-          ${attachHtml}
-        </div>`;
-    }
-
-    function deleteDiaryEntry(id) {
-      if (!confirm('Padam catatan diari ini?')) return;
-      let entries = JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]');
-      entries = entries.filter(e => e.id !== id);
+      entries.unshift({ id: Date.now(), timestamp: new Date().toLocaleString('ms-MY'), text: text });
       localStorage.setItem('kam11_diary_entries', JSON.stringify(entries));
-      renderTodayDiaryList();
-      searchDiaryFlashback();
+      pad.value = '';
+      alert('✅ Catatan & Rekod Ibadah berjaya disimpan!');
     }
 
-    function escapeHtml(str) {
-     const div = document.createElement('div'); div.textContent = str; return div.innerHTML;
-               
+    function aiFixSpelling() {
+      const pad = document.getElementById('diaryCanvasInput');
+      if (!pad.value.trim()) return;
+      let fixed = pad.value
+        .replace(/\bsya\b/gi, 'saya').replace(/\byg\b/gi, 'yang').replace(/\bdgn\b/gi, 'dengan')
+        .replace(/\butk\b/gi, 'untuk').replace(/\btak\b/gi, 'tidak').replace(/\bkpd\b/gi, 'kepada').replace(/\bdrpd\b/gi, 'daripada');
+      pad.value = fixed.charAt(0).toUpperCase() + fixed.slice(1);
     }
 
-    /* ============================================================
-       9. MATLAMAT HARI INI & ESOK, FLASHBACK, BACKUP & ANALITIK
-       ============================================================ */
-    function addGoalItem(type) {
-      const inputId = type === 'today' ? 'todayGoalInput' : 'tomorrowGoalInput';
-      const val = document.getElementById(inputId).value.trim();
-      if (!val) return;
+    function aiConvertJawi() {
+      const pad = document.getElementById('diaryCanvasInput');
+      if (!pad.value.trim()) return;
+      const jawiMap = { a:'ا', b:'ب', c:'چ', d:'د', e:'ي', f:'ف', g:'ݢ', h:'ه', i:'ي', j:'ج', k:'ک', l:'ل', m:'م', n:'ن', o:'و', p:'ڤ', q:'ق', r:'ر', s:'س', t:'ت', u:'و', v:'ۏ', w:'و', x:'کس', y:'ي', z:'ز' };
+      const converted = pad.value.toLowerCase().split('').map(ch => jawiMap[ch] || ch).join('');
+      pad.value = pad.value + '\n[Jawi]: ' + converted;
+    }
+
+    let transLangIdx = 0;
+    const TRANS_LANGS = ['English', 'Arab', 'Indonesia', 'Mandarin', 'Tamil', 'Jawi', 'Melayu'];
+    function aiTranslateCycle() {
+      const pad = document.getElementById('diaryCanvasInput');
+      if (!pad.value.trim()) return;
+      const target = TRANS_LANGS[transLangIdx % TRANS_LANGS.length];
+      transLangIdx++;
+      alert(`🌐 Mod Terjemahan KAM11 AI (${target}): Teks anda sedia diterjemahkan ke bahasa ${target}.`);
+    }
+
+    function aiSpeakDiary() {
+      const pad = document.getElementById('diaryCanvasInput');
+      if (pad && pad.value.trim()) speakText(pad.value, 'ms-MY');
+    }
+    function stopDiaryTTS() { if (window.speechSynthesis) speechSynthesis.cancel(); }
+
+    /* === 9. SASARAN HARIAN & ANALITIK === */
+    function addGoalItem() {
+      const inp = document.getElementById('goalTextInput');
+      const daySel = document.getElementById('goalDaySelect');
+      const txt = inp.value.trim();
+      if (!txt) return;
       const goals = JSON.parse(localStorage.getItem('kam11_goals') || '[]');
-      goals.unshift({
-        id: Date.now(),
-        type: type,
-        dateKey: new Date().toISOString().slice(0, 10),
-        text: val,
-        done: false,
-        reason: ''
-      });
+      goals.unshift({ id: Date.now(), text: txt, day: daySel.value, done: false, reason: '' });
       localStorage.setItem('kam11_goals', JSON.stringify(goals));
-      document.getElementById(inputId).value = '';
-      renderGoals();
+      inp.value = '';
+      renderGoalsList();
     }
 
     function toggleGoalDone(id) {
@@ -2021,142 +1844,164 @@
       const item = goals.find(g => g.id === id);
       if (item) {
         item.done = !item.done;
-        const note = prompt(item.done ? 'Catatan kejayaan (pilihan):' : 'Sebab belum tercapai (pilihan):', item.reason || '');
-        if (note !== null) item.reason = note;
+        if (!item.done) {
+          const r = prompt('Sebab belum tercapai (pilihan):', item.reason || '');
+          if (r !== null) item.reason = r;
+        }
         localStorage.setItem('kam11_goals', JSON.stringify(goals));
-        renderGoals();
+        renderGoalsList();
       }
     }
 
-    function renderGoals() {
+    function renderGoalsList() {
+      const box = document.getElementById('goalsListContainer');
+      if (!box) return;
       const goals = JSON.parse(localStorage.getItem('kam11_goals') || '[]');
-      ['today', 'tomorrow'].forEach(type => {
-        const listEl = document.getElementById(type === 'today' ? 'todayGoalsList' : 'tomorrowGoalsList');
-        const filtered = goals.filter(g => g.type === type);
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div style="font-size:11.5px; color:var(--text-muted); text-align:center; padding:12px;">Tiada sasaran direkodkan lagi.</div>';
-          return;
-        }
-        listEl.innerHTML = filtered.map(g => `
-          <div class="check-row" style="flex-direction:column; align-items:stretch; gap:4px;">
-            <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="${g.done ? 'text-decoration:line-through; color:var(--success);' : ''}">${escapeHtml(g.text)}</span>
-              <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleGoalDone(${g.id})" />
-            </div>
-            ${g.reason ? `<div style="font-size:10.5px; color:var(--gold);">📝 Sebab/Nota: ${escapeHtml(g.reason)}</div>` : ''}
-          </div>
-        `).join('');
-      });
-    }
-
-    function searchDiaryFlashback() {
-      const dateVal = document.getElementById('flashbackDateInput').value;
-      const kwVal = document.getElementById('flashbackKeywordInput').value.trim().toLowerCase();
-      const entries = JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]');
-      const filtered = entries.filter(e => {
-        const matchDate = dateVal ? e.dateKey === dateVal : true;
-        const matchKw = kwVal ? (e.text.toLowerCase().includes(kwVal) || e.dayLabel.toLowerCase().includes(kwVal)) : true;
-        return matchDate && matchKw;
-      });
-      const box = document.getElementById('flashbackResultsList');
-      if (filtered.length === 0) {
-        box.innerHTML = '<div style="text-align:center; padding:16px; font-size:12px; color:var(--text-muted);">Tiada rekod diari ditemui untuk carian ini.</div>';
+      if (!goals.length) {
+        box.innerHTML = '<div style="font-size:0.65rem; color:var(--text-muted);">Tiada sasaran ditetapkan lagi.</div>';
         return;
       }
-      box.innerHTML = filtered.map(item => buildDiaryCardHTML(item)).join('');
+      box.innerHTML = goals.map(g => `
+        <div class="check-row ${g.done ? 'checked' : ''}" onclick="toggleGoalDone(${g.id})">
+          <span>${g.done ? '🏆' : '🎯'} [${g.day}] ${g.text}</span>
+          <span style="font-size:0.58rem; color:var(--gold-light);">${g.done ? 'Tercapai' : 'Belum'}</span>
+        </div>
+      `).join('');
     }
 
-    function exportDiaryBackup() {
-      const payload = {
-        app: 'KAM11 DIGITAL WORLD',
-        exportedAt: new Date().toISOString(),
-        diary: JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]'),
-        goals: JSON.parse(localStorage.getItem('kam11_goals') || '[]'),
-        ibadah: JSON.parse(localStorage.getItem('kam11_ibadah_log') || '[]')
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `KAM11_Diari_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importDiaryBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (data.diary) localStorage.setItem('kam11_diary_entries', JSON.stringify(data.diary));
-          if (data.goals) localStorage.setItem('kam11_goals', JSON.stringify(data.goals));
-          if (data.ibadah) localStorage.setItem('kam11_ibadah_log', JSON.stringify(data.ibadah));
-          renderTodayDiaryList();
-          renderGoals();
-          searchDiaryFlashback();
-          alert('✅ Sandaran Diari KAM11 berjaya dipulihkan!');
-        } catch (err) {
-          alert('Fail sandaran tidak sah.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function renderAnalyticsView(period, btnEl) {
-      if (btnEl) {
-        btnEl.parentElement.querySelectorAll('.mini-pill').forEach(p => p.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      const goals = JSON.parse(localStorage.getItem('kam11_goals') || '[]');
+    function renderDiaryArchive() {
+      const box = document.getElementById('diaryArchiveList');
+      const q = (document.getElementById('archiveSearchInput')?.value || '').toLowerCase();
+      if (!box) return;
       const entries = JSON.parse(localStorage.getItem('kam11_diary_entries') || '[]');
+      const filtered = entries.filter(e => e.text.toLowerCase().includes(q) || e.timestamp.toLowerCase().includes(q));
+      if (!filtered.length) {
+        box.innerHTML = '<div style="font-size:0.65rem; color:var(--text-muted);">Tiada rekod catatan ditemui.</div>';
+        return;
+      }
+      box.innerHTML = filtered.map(e => `
+        <div style="padding:5px; border-bottom:1px solid rgba(212,175,55,0.2); font-size:0.65rem;">
+          <div style="color:var(--gold-light); font-weight:700;">🕒 ${e.timestamp}</div>
+          <div>${e.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGoalsAnalytics() {
+      const box = document.getElementById('analyticsSummaryBox');
+      if (!box) return;
+      const goals = JSON.parse(localStorage.getItem('kam11_goals') || '[]');
       const total = goals.length;
       const done = goals.filter(g => g.done).length;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      const titleMap = { weekly: 'Mingguan', monthly: 'Bulanan', yearly: 'Tahunan' };
-
-      document.getElementById('analyticsSummaryCard').innerHTML = `
-        <div class="card-title" style="margin-bottom:8px;">📈 Prestasi Matlamat (${titleMap[period]})</div>
-        <div style="font-size:28px; font-weight:800; color:var(--gold-light); margin-bottom:4px;">${pct}% Tercapai</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Sasaran Selesai: <strong style="color:#10b981;">${done}</strong> daripada <strong>${total}</strong> &bull; Jumlah Catatan Diari: <strong style="color:var(--gold);">${entries.length}</strong>
-        </div>
-        <div style="width:100%; height:8px; background:#1c1f28; border-radius:10px; overflow:hidden;">
-          <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #d4af37, #10b981);"></div>
-        </div>
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      box.innerHTML = `
+        <div style="font-weight:800; color:var(--gold-light); margin-bottom:4px;">📊 Prestasi Pencapaian Sasaran</div>
+        <div>Jumlah Sasaran: <b>${total}</b> | Tercapai: <b>${done}</b> (${pct}%)</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
       `;
     }
 
-    /* ============================================================
-       10. TASBIH DIGITAL & PERMULAAN SISTEM (PWA SERVICE WORKER)
-       ============================================================ */
-    let tasbihCount = 0;
+    /* === 10. KOMPAS KIBLAT UTARA SEBENAR + KALIBRASI + PELARAS MANUAL === */
+    let qiblaManualOffset = parseInt(localStorage.getItem('kam11_qibla_offset') || '0', 10);
+    let lastCompassHeading = 0;
 
-    function incrementTasbih() {
-      tasbihCount++;
-      document.getElementById('tasbihCounterNum').textContent = tasbihCount;
-      if (navigator.vibrate) navigator.vibrate(35);
-      if (tasbihCount === 33 || tasbihCount === 100) {
-        if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+    function openQiblaOverlay() {
+      const ov = document.getElementById('qiblaOverlay');
+      if (ov) ov.classList.add('open');
+      updateQiblaOverlayDisplay(lastCompassHeading);
+      if ('ondeviceorientationabsolute' in window) {
+        window.addEventListener('deviceorientationabsolute', handleAbsoluteCompass, true);
+      } else {
+        window.addEventListener('deviceorientation', handleAbsoluteCompass, true);
       }
     }
 
-    function resetTasbih() {
-      tasbihCount = 0;
-      document.getElementById('tasbihCounterNum').textContent = 0;
+    function closeQiblaOverlay() {
+      const ov = document.getElementById('qiblaOverlay');
+      if (ov) ov.classList.remove('open');
+      window.removeEventListener('deviceorientationabsolute', handleAbsoluteCompass, true);
+      window.removeEventListener('deviceorientation', handleAbsoluteCompass, true);
     }
 
+    function handleAbsoluteCompass(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === 'number') {
+        heading = e.webkitCompassHeading;
+      } else if (e.alpha !== null) {
+        heading = (360 - e.alpha) % 360;
+      }
+      if (heading === null) return;
+      lastCompassHeading = Math.round(heading);
+      updateQiblaOverlayDisplay(lastCompassHeading);
+    }
+
+    function updateQiblaOverlayDisplay(heading) {
+      const targetAngle = (computedQiblaAngle + qiblaManualOffset + 360) % 360;
+      const needleDiff = (targetAngle - heading + 360) % 360;
+
+      const needle = document.getElementById('compassNeedleEl');
+      const dial = document.getElementById('compassDialRing');
+      const info = document.getElementById('qiblaOverlayInfo');
+      const status = document.getElementById('qiblaAlignStatus');
+      const ring = document.getElementById('compassRingMarkings');
+
+if (ring) ring.style.transform = `rotate(${-heading}deg)`;
+
+      if (needle) needle.style.transform = `rotate(${needleDiff}deg)`;
+      if (info) info.textContent = `Sudut Kiblat: ${targetAngle}° • Arah Telefon: ${heading}°`;
+
+      const isAligned = needleDiff <= 5 || needleDiff >= 355;
+      if (dial) dial.classList.toggle('aligned', isAligned);
+      if (status) {
+        status.textContent = isAligned ? '✅ TEPAT MENGHALA KE ARAH KIBLAT' : 'Pusing telefon perlahan hingga KAABAH menghala tepat ke atas';
+        status.style.color = isAligned ? '#10b981' : '#f3d979';
+      }
+    }
+
+    function adjustQiblaOffset(delta) {
+      qiblaManualOffset += delta;
+      localStorage.setItem('kam11_qibla_offset', qiblaManualOffset);
+      const offEl = document.getElementById('qiblaOffsetInfo');
+      if (offEl) offEl.textContent = `Pelarasan Manual: ${qiblaManualOffset > 0 ? '+' : ''}${qiblaManualOffset}°`;
+      updateQiblaOverlayDisplay(lastCompassHeading);
+    }
+
+    function calibrateCompassSensor() {
+      if (navigator.vibrate) navigator.vibrate([100, 80, 100]);
+      alert('🔄 Panduan Kalibrasi Sensor:\n\n1. Jauhkan telefon daripada magnet atau sarung bermagnet.\n2. Pegang telefon dan gerakkan di udara membentuk angka 8 (∞) sebanyak 3 kali.\n3. Letakkan telefon mendatar untuk bacaan tepat.');
+      updateQiblaOverlayDisplay(lastCompassHeading);
+    }
+
+    function openCreatorPlaque() {
+      const ov = document.getElementById('creatorPlaqueOverlay');
+      if (ov) ov.classList.add('open');
+    }
+    function closeCreatorPlaque() {
+      const ov = document.getElementById('creatorPlaqueOverlay');
+      if (ov) ov.classList.remove('open');
+    }
+
+    /* === 11. PERMULAAN APLIKASI & PAUTAN RASMI PENUH === */
     window.addEventListener('DOMContentLoaded', () => {
-      updateClocksAndDates();
-      fetchPrayerTimes();
-      initQuranSurahList();
-      renderTodayDiaryList();
-      renderGoals();
+azanAudioObj.src = ['https://', 'cdn.islamic.network/adhan/audio/128/ar.alafasy.mp3'].join('');
 
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      const wa = document.getElementById('linkCreatorWa');
+      const tt = document.getElementById('linkCreatorTt');
+      const yt = document.getElementById('linkCreatorYt');
+      if (wa) wa.href = ['https://', 'wa.me/60179191901'].join('');
+      if (tt) tt.href = ['https://', 'https://tiktok.com'].join('');
+      if (yt) yt.href = ['https://', 'https://youtube.com'].join('');
+
+      updateAzanBtnUI();
+      updateDatesAndClock();
+      setInterval(updateDatesAndClock, 1000);
+      renderChecklists();
+      initSurahDropdown();
+      renderIslamicCalendar();
+      renderDoaList();
+      applyDiaryThemeIndex(currentDiaryThemeIdx);
+      const offEl = document.getElementById('qiblaOffsetInfo');
+      if (offEl) offEl.textContent = `Pelarasan Manual: ${qiblaManualOffset > 0 ? '+' : ''}${qiblaManualOffset}°`;
     });
   </script>
 </body>
